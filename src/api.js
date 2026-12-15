@@ -1,6 +1,6 @@
-// Jam Radar API: one Cloudflare Pages Function, backed by a D1 database bound as DB.
+// Jam Radar API, called by src/worker.js for every /api/* request. Backed by a D1 database bound as DB.
 // Visitors are anonymous: the page makes a random id, keeps it in localStorage and
-// sends it as the X-Jam-Id header. ADMIN_TOKEN (a Pages secret) guards setlist posting.
+// sends it as the X-Jam-Id header. ADMIN_TOKEN (a Worker secret) guards setlist posting.
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -20,11 +20,11 @@ async function body(request, limit = 20000) {
   return text ? JSON.parse(text) : {};
 }
 
-export async function onRequest({ request, env, params }) {
+export async function handleApi(request, env) {
   const db = env.DB;
   if (!db) return bad('Database not configured', 500);
   const url = new URL(request.url);
-  const path = (params.path || []).join('/');
+  const path = url.pathname.replace(/^\/api\/?/, '').replace(/\/$/, '');
   const method = request.method;
   const uid = request.headers.get('x-jam-id') || '';
   const needUid = () => {

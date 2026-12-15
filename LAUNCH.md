@@ -1,4 +1,4 @@
-# Launching jamradar.com
+# Launching Jam Radar
 
 This takes about 45 minutes, all of it clicking through websites. You never need a terminal.
 Costs: about $11 a year for the domain. Everything else is free.
@@ -7,8 +7,8 @@ Costs: about $11 a year for the domain. Everything else is free.
 
 1. Make a free account at **dash.cloudflare.com**.
 2. In the left menu, open **Domain Registration → Register Domains**.
-3. Search for **jamradar.com** and buy it (about $11 a year, same price every renewal).
-   If it's taken, try jamradar.live or getjamradar.com and tell Claude which one you got.
+3. Search for a name like **thejamradar.com** and buy it (a .com is about $11 a year, same price every renewal).
+   Tell Claude which one you got.
 
 ## 2. Create the database (5 min)
 
@@ -20,22 +20,22 @@ Costs: about $11 a year for the domain. Everything else is free.
 
 ## 3. Put the site online (10 min)
 
-Wait until Claude says the Database ID is in the repo, then:
+1. In Cloudflare, open **Compute → Workers & Pages → Create application → From Git repository → Connect GitHub**.
+2. Allow Cloudflare to see your GitHub, then pick the **jamradar** repository.
+3. Keep the project name `jamradar`. Leave **Build command** empty and keep the **Deploy command** as `npx wrangler deploy`.
+4. Press **Create and deploy** (or **Deploy**). After a minute or two you get a free address like `jamradar.yourname.workers.dev`.
+   Open it: the radar should load and the band name leaderboard should show five names.
+5. Open the Worker's **Settings → Variables and Secrets → Add**.
+   Pick **Secret**, type `ADMIN_TOKEN` as the name, and make up a long password as the value. Save it in your password manager.
+   This is what lets you post official setlists. Saving it redeploys the site by itself.
 
-1. In Cloudflare, open **Workers & Pages → Create → Pages → Connect to Git**.
-2. Connect your GitHub account and pick the **jamradar** repository.
-3. Build settings: leave **Build command** empty and set **Build output directory** to `public`.
-4. Press **Save and Deploy**. You'll get a free address like `jamradar.pages.dev`. Open it to check.
-5. Open the project's **Settings → Variables and Secrets → Add**.
-   Type `ADMIN_TOKEN` as the name, choose **Secret**, and make up a long password as the value. Save it in your password manager.
-   This is what lets you post official setlists.
-6. Open **Deployments**, then on the latest one choose **Retry deployment** so the secret takes effect.
+From now on, every change pushed to GitHub goes live automatically.
 
-## 4. Point jamradar.com at the site (5 min)
+## 4. Point your domain at the site (5 min)
 
-1. In the Pages project, open **Custom domains → Set up a custom domain**.
-2. Enter `jamradar.com` and confirm. Do it again for `www.jamradar.com`.
-3. Give it a few minutes. Then jamradar.com is live.
+1. In the Worker, open **Settings → Domains & Routes → Add → Custom domain**.
+2. Enter your domain (for example `thejamradar.com`) and confirm. Do it again with `www.` in front.
+3. Give it a few minutes. Then your domain is live.
 
 ## 5. Turn on the weekly show updates (10 min)
 
@@ -47,12 +47,12 @@ Wait until Claude says the Database ID is in the repo, then:
 
 ## 6. Get an email address (5 min)
 
-The privacy page lists hello@jamradar.com.
-In Cloudflare, open your domain → **Email → Email Routing**, and forward `hello@jamradar.com` to your personal email. It's free.
+The privacy and terms pages list a hello@ address on your domain.
+In Cloudflare, open your domain → **Email → Email Routing**, and forward that `hello@` address to your personal email. It's free.
 
 ## Posting an official setlist after a show
 
-1. Open **jamradar.com/stl?admin#setlist** and enter your `ADMIN_TOKEN` once. Your phone or computer remembers it.
+1. Open **yourdomain.com/stl?admin#setlist** and enter your `ADMIN_TOKEN` once. Your phone or computer remembers it.
 2. Pick the show, type the songs one per line, and put `E:` in front of the encore.
 3. Press **Post official setlist**. Everyone's predictions are scored instantly.
 

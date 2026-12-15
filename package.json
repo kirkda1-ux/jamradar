@@ -3,11 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler pages dev public",
+    "dev": "wrangler dev",
     "db:local": "wrangler d1 execute jamradar --local --file=schema.sql",
     "db:remote": "wrangler d1 execute jamradar --remote --file=schema.sql",
     "sync": "node scripts/sync-ticketmaster.mjs stl",
-    "deploy": "wrangler pages deploy public"
+    "deploy": "wrangler deploy"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"

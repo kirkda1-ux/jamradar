@@ -1,5 +1,5 @@
 # Every Monday morning, pull new jam band dates from Ticketmaster and commit them.
-# Cloudflare Pages redeploys automatically when the commit lands.
+# Cloudflare redeploys automatically when the commit lands.
 name: Sync shows
 on:
   schedule:

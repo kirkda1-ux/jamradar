@@ -1,8 +1,11 @@
-# Cloudflare Pages project config.
-
+# Cloudflare Worker config: the site in public/, the API in src/, the D1 database as DB.
 name = "jamradar"
-pages_build_output_dir = "public"
+main = "src/worker.js"
 compatibility_date = "2026-11-01"
+
+[assets]
+directory = "public"
+binding = "ASSETS"
 
 [[d1_databases]]
 binding = "DB"

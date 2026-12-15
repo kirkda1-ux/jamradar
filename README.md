@@ -14,7 +14,8 @@ Starts with St. Louis at `/stl`.
   - `data/<city>-auto.json`: shows pulled from Ticketmaster by the weekly job. Hand-picked shows win on duplicates.
   - `data/<city>-watchlist.json`: the artists the weekly job searches for.
   - `data/trivia.json`: the daily question bank. One question per day, rotating.
-- `functions/api/[[path]].js`: the API, a Cloudflare Pages Function backed by D1 (`DB` binding).
+- `src/worker.js`: the Cloudflare Worker. It serves `public/`, sends `/api/*` to `src/api.js`, and maps city addresses like `/stl` to the app.
+- `src/api.js`: the API, backed by the D1 database (`DB` binding).
 - `schema.sql`: the database tables plus starter band names.
 - `scripts/sync-ticketmaster.mjs` and `.github/workflows/sync-shows.yml`: the weekly show sync.
 
@@ -25,7 +26,7 @@ Votes, streaks, follows and predictions are saved against that id.
 
 1. Copy `public/data/stl.json` to `public/data/kc.json` and fill in venues, shows and scene.
 2. Copy the watchlist to `kc-watchlist.json` and set `latlong`.
-3. Set `"live": true` for `kc` in `cities.json`, and add `/kc / 200` to `public/_redirects` if it isn't there.
+3. Set `"live": true` for `kc` in `cities.json`. Any 2 to 4 letter address like `/kc` already loads the app.
 4. Add `node scripts/sync-ticketmaster.mjs kc` to the workflow.
 
 ## Local development
@@ -33,7 +34,8 @@ Votes, streaks, follows and predictions are saved against that id.
 ```
 npm install
 npm run db:local
-npx wrangler pages dev public --binding ADMIN_TOKEN=devtoken
+echo ADMIN_TOKEN=devtoken > .dev.vars
+npx wrangler dev
 ```
 
 Test the sync without an API key: `node scripts/sync-ticketmaster.mjs stl --mock test/tm-sample.json`
