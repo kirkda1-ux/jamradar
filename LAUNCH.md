@@ -34,7 +34,7 @@ From now on, every change pushed to GitHub goes live automatically.
 ## 4. Point your domain at the site (5 min)
 
 1. In the Worker, open **Settings → Domains & Routes → Add → Custom domain**.
-2. Enter your domain (for example `thejamradar.com`) and confirm. Do it again with `www.` in front.
+2. Enter your domain (`jamradar.live`) and confirm. Do it again with `www.` in front.
 3. Give it a few minutes. Then your domain is live.
 
 ## 5. Turn on the weekly show updates (10 min)
