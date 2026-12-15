@@ -1,0 +1,544 @@
+{
+ "name": "St. Louis",
+ "live": true,
+ "venues": {
+  "pageant": {
+   "n": "The Pageant",
+   "area": "Delmar Loop"
+  },
+  "orh": {
+   "n": "Old Rock House",
+   "area": "Downtown"
+  },
+  "duck": {
+   "n": "Blueberry Hill Duck Room",
+   "area": "Delmar Loop"
+  },
+  "atomic": {
+   "n": "Atomic Garage",
+   "area": "The Grove"
+  },
+  "offb": {
+   "n": "Off Broadway",
+   "area": "Lemp"
+  },
+  "sheldon": {
+   "n": "The Sheldon",
+   "area": "Grand Center"
+  },
+  "rose": {
+   "n": "Rose Music Hall",
+   "area": "Columbia, MO"
+  },
+  "sovereign": {
+   "n": "The Sovereign",
+   "area": "St. Louis"
+  }
+ },
+ "shows": [
+  {
+   "id": "arkansauce",
+   "d": [
+    "2026-12-10"
+   ],
+   "a": "Arkansauce",
+   "v": "orh",
+   "tags": [
+    "touring",
+    "jamgrass"
+   ],
+   "jam": 4,
+   "note": "Arkansas string band that stretches bluegrass into long, funky jams.",
+   "src": "https://americanarenas.com/venue/old-rock-house/"
+  },
+  {
+   "id": "armchair",
+   "d": [
+    "2026-12-11"
+   ],
+   "a": "Armchair Boogie",
+   "sup": "Clusterpluck",
+   "v": "atomic",
+   "t": "8 PM",
+   "tags": [
+    "touring",
+    "local",
+    "jamgrass"
+   ],
+   "jam": 5,
+   "note": "Wisconsin jamgrass quartet plus Metro East favorites Clusterpluck. Doors 7, 21+.",
+   "src": "https://concerts50.com/show/americana-in-st-louis-tickets-dec-11-2026"
+  },
+  {
+   "id": "jigjam",
+   "d": [
+    "2026-12-11"
+   ],
+   "a": "JigJam",
+   "v": "offb",
+   "tags": [
+    "touring",
+    "bluegrass"
+   ],
+   "jam": 3,
+   "note": "Irish band mixing bluegrass with trad tunes.",
+   "src": "https://songkick.com/de/metro-areas/6853-us-st-louis/this-month"
+  },
+  {
+   "id": "fbbb",
+   "d": [
+    "2026-12-12"
+   ],
+   "a": "Funky Butt Brass Band",
+   "v": "rose",
+   "tags": [
+    "local",
+    "funk",
+    "road trip"
+   ],
+   "jam": 4,
+   "note": "Hometown brass heroes play Columbia. Worth the drive west on I-70.",
+   "src": "https://songkick.com/de/metro-areas/6853-us-st-louis/this-month"
+  },
+  {
+   "id": "elmonstero",
+   "d": [
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-26"
+   ],
+   "a": "El Monstero",
+   "v": "pageant",
+   "t": "8 PM",
+   "tags": [
+    "local",
+    "tribute",
+    "psychedelic"
+   ],
+   "jam": 4,
+   "note": "St. Louis' holiday Pink Floyd spectacle. Seven nights at the Pageant.",
+   "src": "https://www.livenation.com/venue/KovZpZA6AJ7A/the-pageant-events"
+  },
+  {
+   "id": "skaggs",
+   "d": [
+    "2026-12-18"
+   ],
+   "a": "Ricky Skaggs & Kentucky Thunder",
+   "v": "sheldon",
+   "tags": [
+    "touring",
+    "bluegrass"
+   ],
+   "jam": 2,
+   "price": "from $46",
+   "note": "Bluegrass Christmas show.",
+   "src": "https://www.stlmag.com/culture/music/the-big-st-louis-concert-list/"
+  },
+  {
+   "id": "jakesleg",
+   "d": [
+    "2026-12-26"
+   ],
+   "a": "Jake's Leg",
+   "v": "orh",
+   "t": "8 PM",
+   "tags": [
+    "local",
+    "dead"
+   ],
+   "jam": 5,
+   "note": "Improvising since 1976. The St. Louis Deadhead institution, home for the holidays.",
+   "src": "https://concerts50.com/artists/jake-s-leg-tour-dates"
+  },
+  {
+   "id": "zito",
+   "d": [
+    "2026-12-31"
+   ],
+   "a": "Mike Zito",
+   "v": "orh",
+   "tags": [
+    "local",
+    "blues"
+   ],
+   "jam": 3,
+   "note": "New Year's Eve with the St. Louis-born blues-rock guitarist.",
+   "src": "https://americanarenas.com/venue/old-rock-house/"
+  },
+  {
+   "id": "glove",
+   "d": [
+    "2027-01-06"
+   ],
+   "a": "G. Love & Special Sauce",
+   "v": "duck",
+   "tags": [
+    "touring",
+    "funk"
+   ],
+   "jam": 3,
+   "note": "Hip-hop blues in the room where Chuck Berry played monthly.",
+   "src": "https://www.jambase.com/venue/duck-room-at-blueberry-hill"
+  },
+  {
+   "id": "laststop",
+   "d": [
+    "2027-01-08"
+   ],
+   "a": "The Last Stop",
+   "v": "orh",
+   "tags": [
+    "tribute"
+   ],
+   "jam": 3,
+   "price": "$20.50",
+   "note": "Dave Matthews Band tribute.",
+   "src": "https://www.stlmag.com/culture/music/the-big-st-louis-concert-list/"
+  },
+  {
+   "id": "voodoo",
+   "d": [
+    "2027-01-08",
+    "2027-01-09"
+   ],
+   "a": "Sean Canan's Voodoo Players",
+   "v": "pageant",
+   "t": "8 PM",
+   "tags": [
+    "local",
+    "tribute"
+   ],
+   "jam": 3,
+   "note": "Two nights of Talking Heads: Stop Making Sense.",
+   "src": "https://www.livenation.com/venue/KovZpZA6AJ7A/the-pageant-events"
+  },
+  {
+   "id": "bootygroove",
+   "d": [
+    "2027-01-15"
+   ],
+   "a": "BootyGroove",
+   "v": "orh",
+   "tags": [
+    "funk"
+   ],
+   "jam": 2,
+   "note": "Funk and disco dance party.",
+   "src": "https://americanarenas.com/venue/old-rock-house/"
+  },
+  {
+   "id": "potter",
+   "d": [
+    "2027-02-04"
+   ],
+   "a": "Grace Potter & The Trespassers",
+   "v": "pageant",
+   "t": "8 PM",
+   "tags": [
+    "touring",
+    "rock"
+   ],
+   "jam": 3,
+   "src": "https://www.livenation.com/venue/KovZpZA6AJ7A/the-pageant-events"
+  },
+  {
+   "id": "tophouse",
+   "d": [
+    "2027-02-07"
+   ],
+   "a": "Tophouse",
+   "v": "orh",
+   "tags": [
+    "touring",
+    "bluegrass"
+   ],
+   "jam": 3,
+   "src": "https://americanarenas.com/venue/old-rock-house/"
+  },
+  {
+   "id": "shorty",
+   "d": [
+    "2027-02-18"
+   ],
+   "a": "Trombone Shorty & Orleans Avenue",
+   "v": "pageant",
+   "t": "8 PM",
+   "tags": [
+    "touring",
+    "funk"
+   ],
+   "jam": 4,
+   "price": "from $49",
+   "note": "The Shorty Gras tour.",
+   "src": "https://www.livenation.com/venue/KovZpZA6AJ7A/the-pageant-events"
+  },
+  {
+   "id": "that1guy",
+   "d": [
+    "2027-02-21"
+   ],
+   "a": "That 1 Guy",
+   "v": "orh",
+   "tags": [
+    "touring",
+    "experimental"
+   ],
+   "jam": 4,
+   "note": "One man, one homemade pipe instrument, a lot of noise.",
+   "src": "https://americanarenas.com/venue/old-rock-house/"
+  },
+  {
+   "id": "pppp",
+   "d": [
+    "2027-03-04"
+   ],
+   "tba": "Early March, date TBA",
+   "a": "Pigeons Playing Ping Pong",
+   "sup": "Hot Like Mars",
+   "v": "sovereign",
+   "tags": [
+    "touring",
+    "funk"
+   ],
+   "jam": 5,
+   "note": "Announced between Omaha (Mar 2) and Louisville (Mar 6). Exact date coming.",
+   "src": "https://www.jambase.com/article/pigeons-playing-ping-pong-tour-dates-2027"
+  },
+  {
+   "id": "wong",
+   "d": [
+    "2027-03-06"
+   ],
+   "a": "Cory Wong",
+   "sup": "PREP",
+   "v": "pageant",
+   "t": "7:30 PM",
+   "tags": [
+    "touring",
+    "funk"
+   ],
+   "jam": 4,
+   "price": "$37.50 adv",
+   "note": "Featuring dodie.",
+   "src": "https://www.livenation.com/venue/KovZpZA6AJ7A/the-pageant-events"
+  },
+  {
+   "id": "greensky",
+   "d": [
+    "2027-03-18"
+   ],
+   "a": "Greensky Bluegrass",
+   "sup": "Miles Miller",
+   "v": "pageant",
+   "t": "7:30 PM",
+   "tags": [
+    "touring",
+    "jamgrass"
+   ],
+   "jam": 5,
+   "price": "$35 adv / $40 dos",
+   "src": "https://liveforlivemusic.com/news/announce/greensky-bluegrass-winter-2027-tour-magoo-eggy-clay-street-unit-miles-miller/"
+  }
+ ],
+ "scene": [
+  {
+   "a": "Jake's Leg",
+   "k": "jakesleg",
+   "s": "Grateful Dead spirit, rock, jazz and blues",
+   "b": "Playing since 1976 with an ever-shifting setlist and a crowd that sings along. Marked their 50th year with a Pageant show in March 2026."
+  },
+  {
+   "a": "Clusterpluck",
+   "k": "armchair",
+   "s": "Jamgrass from Columbia, IL",
+   "b": "String band formed in 2010 that swings between bluegrass, roots-rock and long jams. Runs the yearly Pluckin' to Feed food bank benefit."
+  },
+  {
+   "a": "Funky Butt Brass Band",
+   "k": "fbbb",
+   "s": "New Orleans brass, St. Louis funk",
+   "b": "Horn-driven party band built for second-line grooves and sweaty dance floors."
+  },
+  {
+   "a": "El Monstero",
+   "k": "elmonstero",
+   "s": "Pink Floyd, all the way up",
+   "b": "Local players staging a full-production Floyd show every December. A St. Louis holiday tradition."
+  },
+  {
+   "a": "Sean Canan's Voodoo Players",
+   "k": "voodoo",
+   "s": "Tribute collective",
+   "b": "Rotating cast of St. Louis musicians reviving classic albums and concert films live."
+  },
+  {
+   "a": "Old Salt Union",
+   "k": null,
+   "s": "Progressive string band, Belleville, IL",
+   "b": "Banjo, fiddle and big harmonies that drift from bluegrass into pop and jazz. No St. Louis date on the books right now."
+  }
+ ],
+ "featured": {
+  "a": "Clusterpluck",
+  "k": "armchair",
+  "line": "Catch them Dec 11 at Atomic Garage with Armchair Boogie."
+ },
+ "extraArtists": [
+  {
+   "a": "Spafford",
+   "note": "No St. Louis date yet. Closest: Dec 12, Caribou Room, Nederland, CO.",
+   "src": "https://www.jambase.com/article/spafford-tour-dates-2026-december"
+  }
+ ],
+ "nearby": {
+  "greensky": [
+   "Mar 16 · Shipshewana, IN",
+   "Mar 19 · Ryman Auditorium, Nashville"
+  ],
+  "pppp": [
+   "Mar 2 · The Waiting Room, Omaha",
+   "Mar 6 · Headliners, Louisville"
+  ]
+ },
+ "setlists": {
+  "jakesleg": {
+   "label": "Jake's Leg · Dec 26 · Old Rock House",
+   "note": "Jake's Leg plays a deep Grateful Dead songbook. Our song pool is a fan guess, not their official list.",
+   "pool": [
+    "Bertha",
+    "Shakedown Street",
+    "Sugaree",
+    "Scarlet Begonias",
+    "Fire on the Mountain",
+    "Truckin’",
+    "Casey Jones",
+    "Friend of the Devil",
+    "Eyes of the World",
+    "Uncle John’s Band",
+    "Help on the Way",
+    "Franklin’s Tower",
+    "Jack Straw",
+    "Deal",
+    "Tennessee Jed",
+    "China Cat Sunflower",
+    "I Know You Rider",
+    "Terrapin Station",
+    "Morning Dew",
+    "U.S. Blues",
+    "Ripple",
+    "Brokedown Palace",
+    "Sugar Magnolia",
+    "Estimated Prophet",
+    "St. Stephen",
+    "Not Fade Away",
+    "Touch of Grey",
+    "Althea",
+    "Bird Song",
+    "Loser"
+   ],
+   "demo": {
+    "open": "Shakedown Street",
+    "close": "Sugar Magnolia",
+    "enc": "U.S. Blues",
+    "all": [
+     "Shakedown Street",
+     "Jack Straw",
+     "Sugaree",
+     "Deal",
+     "Scarlet Begonias",
+     "Fire on the Mountain",
+     "Eyes of the World",
+     "Morning Dew",
+     "Sugar Magnolia",
+     "U.S. Blues"
+    ]
+   }
+  },
+  "elmonstero": {
+   "label": "El Monstero · Dec 17-26 · The Pageant",
+   "note": "Pink Floyd songbook. Our pool is a fan guess. Score uses the first night they post.",
+   "pool": [
+    "Shine On You Crazy Diamond",
+    "Comfortably Numb",
+    "Money",
+    "Time",
+    "Breathe",
+    "Wish You Were Here",
+    "Another Brick in the Wall Pt. 2",
+    "Echoes",
+    "Dogs",
+    "Run Like Hell",
+    "Us and Them",
+    "Have a Cigar",
+    "Hey You",
+    "Brain Damage",
+    "Eclipse",
+    "Young Lust",
+    "Learning to Fly",
+    "Sheep",
+    "The Great Gig in the Sky",
+    "One of These Days"
+   ],
+   "demo": {
+    "open": "Shine On You Crazy Diamond",
+    "close": "Run Like Hell",
+    "enc": "Comfortably Numb",
+    "all": [
+     "Shine On You Crazy Diamond",
+     "Have a Cigar",
+     "Wish You Were Here",
+     "Time",
+     "Money",
+     "Us and Them",
+     "Dogs",
+     "Another Brick in the Wall Pt. 2",
+     "Run Like Hell",
+     "Comfortably Numb"
+    ]
+   }
+  },
+  "greensky": {
+   "label": "Greensky Bluegrass · Mar 18 · The Pageant",
+   "note": "Greensky originals plus a classic cover or two. Pool is a fan guess.",
+   "pool": [
+    "Windshield",
+    "Leap Year",
+    "Burn Them",
+    "Hold On",
+    "Kerosene",
+    "Living Over",
+    "Run or Die",
+    "Room Without a Roof",
+    "Demons",
+    "Wings for Wheels",
+    "Past My Prime",
+    "Can’t Stop Now",
+    "Worried About the Weather",
+    "Miss September",
+    "Merely Rain",
+    "All Four"
+   ],
+   "demo": {
+    "open": "Windshield",
+    "close": "Kerosene",
+    "enc": "Leap Year",
+    "all": [
+     "Windshield",
+     "Run or Die",
+     "Burn Them",
+     "Hold On",
+     "Demons",
+     "Past My Prime",
+     "Kerosene",
+     "Leap Year"
+    ]
+   }
+  }
+ },
+ "checked": "2026-12-06"
+}

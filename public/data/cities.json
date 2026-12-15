@@ -1,0 +1,18 @@
+{
+ "stl": {
+  "name": "St. Louis",
+  "live": true
+ },
+ "kc": {
+  "name": "Kansas City",
+  "live": false
+ },
+ "chi": {
+  "name": "Chicago",
+  "live": false
+ },
+ "den": {
+  "name": "Denver",
+  "live": false
+ }
+}

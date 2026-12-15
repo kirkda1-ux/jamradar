@@ -1,0 +1,244 @@
+[
+ {
+  "q": "The Grateful Dead's legendary May 8, 1977 show was played at which university?",
+  "o": [
+   "Cornell",
+   "Duke",
+   "Princeton",
+   "Notre Dame"
+  ],
+  "a": 0,
+  "x": "Barton Hall at Cornell. Many Deadheads still call it the best show ever."
+ },
+ {
+  "q": "Phish formed in 1983 in which state?",
+  "o": [
+   "Massachusetts",
+   "Vermont",
+   "New York",
+   "Maine"
+  ],
+  "a": 1,
+  "x": "Burlington, Vermont, at UVM."
+ },
+ {
+  "q": "Jake's Leg has been playing St. Louis since what year?",
+  "o": [
+   "1969",
+   "1976",
+   "1985",
+   "1994"
+  ],
+  "a": 1,
+  "x": "Since 1976. They celebrated their 50th year at the Pageant."
+ },
+ {
+  "q": "Chuck Berry played monthly shows in the Duck Room at which Delmar Loop spot?",
+  "o": [
+   "The Pageant",
+   "Blueberry Hill",
+   "Delmar Hall",
+   "The Moonrise"
+  ],
+  "a": 1,
+  "x": "Blueberry Hill, from 1996 until 2014."
+ },
+ {
+  "q": "Widespread Panic comes from which college town?",
+  "o": [
+   "Athens, GA",
+   "Chapel Hill, NC",
+   "Boulder, CO",
+   "Austin, TX"
+  ],
+  "a": 0,
+  "x": "Athens, Georgia, home of the University of Georgia."
+ },
+ {
+  "q": "Greensky Bluegrass formed in which Michigan city?",
+  "o": [
+   "Detroit",
+   "Ann Arbor",
+   "Kalamazoo",
+   "Grand Rapids"
+  ],
+  "a": 2,
+  "x": "Kalamazoo, back in 2000."
+ },
+ {
+  "q": "Umphrey's McGee got its start at which school?",
+  "o": [
+   "Indiana",
+   "Notre Dame",
+   "Purdue",
+   "Northwestern"
+  ],
+  "a": 1,
+  "x": "The University of Notre Dame, 1997."
+ },
+ {
+  "q": "The Allman Brothers Band recorded their 1971 live classic at which venue?",
+  "o": [
+   "Fillmore West",
+   "Winterland",
+   "Fillmore East",
+   "The Capitol Theatre"
+  ],
+  "a": 2,
+  "x": "At Fillmore East, released in 1971."
+ },
+ {
+  "q": "Where does Phish usually play its New Year’s Eve run?",
+  "o": [
+   "Madison Square Garden",
+   "Red Rocks",
+   "The Gorge",
+   "MSG Sphere"
+  ],
+  "a": 0,
+  "x": "Madison Square Garden in New York City."
+ },
+ {
+  "q": "Moe. hails from which city?",
+  "o": [
+   "Rochester",
+   "Buffalo",
+   "Albany",
+   "Syracuse"
+  ],
+  "a": 1,
+  "x": "Buffalo, New York, where the band formed in 1989."
+ },
+ {
+  "q": "Dave Matthews Band formed in which city?",
+  "o": [
+   "Richmond",
+   "Charlottesville",
+   "Asheville",
+   "Athens"
+  ],
+  "a": 1,
+  "x": "Charlottesville, Virginia, in 1991."
+ },
+ {
+  "q": "Pigeons Playing Ping Pong formed in which state?",
+  "o": [
+   "Maryland",
+   "Ohio",
+   "Pennsylvania",
+   "Virginia"
+  ],
+  "a": 0,
+  "x": "At the University of Maryland, before settling in Baltimore."
+ },
+ {
+  "q": "Clusterpluck's yearly benefit show raises food for the St. Louis Area Food Bank. What's it called?",
+  "o": [
+   "Jam for Jars",
+   "Pluckin' to Feed",
+   "Strings for Supper",
+   "Grass Roots Pantry"
+  ],
+  "a": 1,
+  "x": "Pluckin' to Feed, running since 2016."
+ },
+ {
+  "q": "El Monstero pays tribute to which band?",
+  "o": [
+   "Led Zeppelin",
+   "The Who",
+   "Pink Floyd",
+   "Yes"
+  ],
+  "a": 2,
+  "x": "Pink Floyd, with a full stage show every December at the Pageant."
+ },
+ {
+  "q": "Gov’t Mule began as a side project of members of which band?",
+  "o": [
+   "The Allman Brothers Band",
+   "Little Feat",
+   "The Black Crowes",
+   "Widespread Panic"
+  ],
+  "a": 0,
+  "x": "Warren Haynes and Allen Woody started it while in the Allman Brothers."
+ },
+ {
+  "q": "Spafford got its start in which state?",
+  "o": [
+   "New Mexico",
+   "Arizona",
+   "Nevada",
+   "Utah"
+  ],
+  "a": 1,
+  "x": "Prescott, Arizona."
+ },
+ {
+  "q": "Goose comes from which state?",
+  "o": [
+   "Connecticut",
+   "New Jersey",
+   "Rhode Island",
+   "Delaware"
+  ],
+  "a": 0,
+  "x": "Norwalk and Wilton, Connecticut."
+ },
+ {
+  "q": "The String Cheese Incident formed in which state?",
+  "o": [
+   "Oregon",
+   "Montana",
+   "Colorado",
+   "California"
+  ],
+  "a": 2,
+  "x": "Colorado, in the ski towns around Crested Butte and Telluride."
+ },
+ {
+  "q": "Which keyboardist led the Jerry Garcia Band's organ sound for years and still tours as Melvin Seals & JGB?",
+  "o": [
+   "Merl Saunders",
+   "Melvin Seals",
+   "Brent Mydland",
+   "Keith Godchaux"
+  ],
+  "a": 1,
+  "x": "Melvin Seals, who played the Pageant in March 2026."
+ },
+ {
+  "q": "The Pageant and Blueberry Hill both sit on which St. Louis strip?",
+  "o": [
+   "Washington Ave",
+   "The Delmar Loop",
+   "Cherokee Street",
+   "South Grand"
+  ],
+  "a": 1,
+  "x": "The Delmar Loop, straddling St. Louis and University City."
+ },
+ {
+  "q": "Which Grateful Dead song pairs with \"China Cat Sunflower\" so often fans treat them as one?",
+  "o": [
+   "Fire on the Mountain",
+   "I Know You Rider",
+   "Franklin’s Tower",
+   "Not Fade Away"
+  ],
+  "a": 1,
+  "x": "China > Rider, a staple since 1969."
+ },
+ {
+  "q": "\"Scarlet Begonias\" usually flows into which song?",
+  "o": [
+   "Fire on the Mountain",
+   "Estimated Prophet",
+   "Truckin’",
+   "Sugar Magnolia"
+  ],
+  "a": 0,
+  "x": "Scarlet > Fire, born in 1977."
+ }
+]
