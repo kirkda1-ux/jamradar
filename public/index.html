@@ -126,6 +126,11 @@ label.l{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
 .bars .t i{display:block;height:100%;background:var(--mint)}
 .bars .v{text-align:right;font-variant-numeric:tabular-nums}
 .score{font-family:Shrikhand,serif;font-size:56px;color:var(--sun);line-height:1}
+.lot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:18px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
+.lot:hover{border-color:var(--sun)}
+.lot svg{width:48px;height:48px}
+.lot b{display:block;font-family:Shrikhand,Georgia,serif;font-weight:400;font-size:19px;color:var(--sun)}
+.shirt{display:inline-block;margin-top:12px;font-size:15px}
 footer{background:var(--bg2);border-top:1px solid var(--line);padding-block:28px;margin-top:20px}
 .tips{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .modal{position:fixed;inset:0;background:rgba(10,4,18,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
@@ -213,6 +218,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding-block:28px
           <button class="btn" id="spin">Spin a new name</button>
           <button class="btn mint" id="submitGen">Put it on the board</button>
         </div>
+        <a class="shirt" href="https://kirkdrops.etsy.com" target="_blank" rel="noopener">Want your band on a shirt? Browse lot tees on Shakedown Street →</a>
         <form id="ownForm" class="row" style="flex-wrap:nowrap">
           <input type="text" id="ownName" maxlength="40" placeholder="Or type your own band name" aria-label="Your own band name">
           <button class="btn alt" type="submit">Add</button>
@@ -288,6 +294,10 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding-block:28px
       <h3>Keep the radar spinning</h3>
       <p class="mute">Jam Radar is free and run by fans. Toss a few bucks in the tip jar on <a href="https://ko-fi.com/jamradar" target="_blank" rel="noopener">Ko-fi</a>.</p>
       <div class="tips"><button class="btn" data-tip="3">$3</button><button class="btn" data-tip="5">$5</button><button class="btn" data-tip="10">$10</button></div>
+      <a class="lot" href="https://kirkdrops.etsy.com" target="_blank" rel="noopener">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8l-10 7 5 8 5-3v20h20V20l5 3 5-8-10-7c-2 4-5 6-10 6s-8-2-10-6z" fill="var(--tan)"/><circle cx="24" cy="27" r="6" fill="none" stroke="#2a1638" stroke-width="3"/></svg>
+        <span><b>Shakedown Street</b><span class="small mute">Punny lot tees, hoodies and tapestries, made in St. Louis by the guy who runs Jam Radar.</span></span>
+      </a>
     </div>
     <div class="small mute">
       <p style="margin-top:0" id="dataNote">Show data from venue calendars and listings. Always confirm with the venue before you go.</p>
