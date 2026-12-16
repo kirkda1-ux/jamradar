@@ -68,6 +68,8 @@ h3{font-size:22px}
 .meter{display:inline-flex;gap:4px;vertical-align:middle}
 .meter b{width:12px;height:12px;border-radius:50%;background:var(--line)}
 .meter b.f{background:var(--tan)}
+/* Ad slots stay hidden until AdSense is approved; then add class "ads-on" to <body>. */
+body:not(.ads-on) .ad{display:none}
 .ad{border:1px dashed #7a6294;border-radius:14px;color:var(--mute);display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;padding:16px;margin:24px 0;min-height:90px;background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(255,255,255,.025) 12px 24px)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .filters button{background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px}
@@ -302,7 +304,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding-block:28px
     <div class="small mute">
       <p style="margin-top:0" id="dataNote">Show data from venue calendars and listings. Always confirm with the venue before you go.</p>
       <p>Bands or venues: want a featured spot? Advertising and sponsor slots open soon.</p>
-      <p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+      <p><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="mailto:hello@jamradar.live">hello@jamradar.live</a></p>
     </div>
   </div>
 </footer>
