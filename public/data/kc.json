@@ -1,0 +1,355 @@
+{
+ "name": "Kansas City",
+ "live": true,
+ "landmark": "fountain",
+ "venues": {
+  "knuckleheads": {
+   "n": "Knuckleheads Saloon",
+   "area": "East Bottoms",
+   "box": "https://tickets.knuckleheadskc.com/"
+  },
+  "truman": {
+   "n": "The Truman",
+   "area": "Crossroads",
+   "box": "https://www.axs.com/venues/126367/the-truman-kansas-city-tickets"
+  },
+  "uptown": {
+   "n": "Uptown Theater",
+   "area": "Midtown",
+   "box": "https://www.ticketmaster.com/uptown-theater-tickets-kansas-city/venue/49686"
+  },
+  "folly": {
+   "n": "Folly Theater",
+   "area": "Downtown",
+   "box": "https://www.axs.com/venues/125093"
+  },
+  "bottleneck": {
+   "n": "The Bottleneck",
+   "area": "Lawrence, KS",
+   "box": "https://www.axs.com/venues/130662/the-bottleneck-lawrence-tickets"
+  },
+  "westsider": {
+   "n": "Mike Kelly's Westsider",
+   "area": "Westside"
+  }
+ },
+ "shows": [
+  {
+   "id": "shakedown-strings",
+   "d": [
+    "2026-12-26"
+   ],
+   "a": "Shakedown Strings",
+   "v": "knuckleheads",
+   "t": "8 PM",
+   "tags": [
+    "local",
+    "tribute",
+    "dead"
+   ],
+   "jam": 4,
+   "note": "KC's own string trio plays the Grateful Dead on fiddle, guitar and upright bass. A cozy post-Christmas Dead night in the East Bottoms.",
+   "src": "https://shakedownstrings.com/"
+  },
+  {
+   "id": "lotus",
+   "d": [
+    "2027-01-21"
+   ],
+   "a": "Lotus",
+   "v": "bottleneck",
+   "tags": [
+    "touring",
+    "jamtronica"
+   ],
+   "jam": 5,
+   "note": "Instrumental jamtronica veterans in a small club. A short drive to Lawrence for one of the best jam rooms in the region.",
+   "src": "https://www.jambase.com/concerts/us/kansas/concerts-in-lawrence"
+  },
+  {
+   "id": "julian-lage",
+   "d": [
+    "2027-01-29"
+   ],
+   "a": "Julian Lage",
+   "v": "folly",
+   "tags": [
+    "touring",
+    "jazz"
+   ],
+   "jam": 3,
+   "note": "Jaw-dropping jazz guitar with a lot of room to roam, in the gorgeous old Folly Theater.",
+   "src": "https://www.songkick.com/venues/632076-folly-theater"
+  },
+  {
+   "id": "trombone-shorty",
+   "d": [
+    "2027-02-16"
+   ],
+   "a": "Trombone Shorty & Orleans Avenue",
+   "v": "uptown",
+   "tags": [
+    "touring",
+    "funk"
+   ],
+   "jam": 3,
+   "note": "The Shorty Gras tour brings New Orleans funk to the Uptown, with DJ Logic opening. A Mardi Gras party on Fat Tuesday itself.",
+   "src": "https://www.jambase.com/venue/uptown-theater"
+  },
+  {
+   "id": "grace-potter",
+   "d": [
+    "2027-02-25"
+   ],
+   "a": "Grace Potter & The Trespassers",
+   "v": "truman",
+   "t": "8 PM (doors 7)",
+   "tags": [
+    "touring",
+    "rock"
+   ],
+   "jam": 2,
+   "note": "Big-voiced rock and soul from a festival-circuit favorite, touring her new album.",
+   "src": "https://www.axs.com/events/1695006",
+   "tix": "https://www.axs.com/events/1695006"
+  },
+  {
+   "id": "aging-gratefully",
+   "d": [
+    "2027-02-27"
+   ],
+   "a": "Aging Gratefully: Shakedown Strings with David Gans",
+   "v": "westsider",
+   "tags": [
+    "local",
+    "tribute",
+    "dead"
+   ],
+   "jam": 4,
+   "note": "A Deadhead night with Shakedown Strings and David Gans, longtime host of the Grateful Dead Hour radio show.",
+   "src": "https://shakedownstrings.com/"
+  },
+  {
+   "id": "southbound",
+   "d": [
+    "2027-03-06"
+   ],
+   "a": "Southbound with Shakedown Strings",
+   "v": "knuckleheads",
+   "tags": [
+    "touring"
+   ],
+   "jam": 3,
+   "note": "Southbound headlines Knuckleheads with KC's Shakedown Strings opening.",
+   "src": "https://shakedownstrings.com/"
+  },
+  {
+   "id": "amerifloyd",
+   "d": [
+    "2027-03-06"
+   ],
+   "a": "AmeriFloyd",
+   "v": "uptown",
+   "tags": [
+    "touring",
+    "tribute",
+    "psychedelic"
+   ],
+   "jam": 3,
+   "note": "A full-production Pink Floyd tribute under the Uptown's starry ceiling.",
+   "src": "https://www.jambase.com/venue/uptown-theater"
+  }
+ ],
+ "scene": [
+  {
+   "a": "Shakedown Strings",
+   "k": "shakedown-strings",
+   "s": "Grateful Dead on strings, Kansas City",
+   "b": "Adam Galblum on fiddle, Clayton DeLong on guitar and Rick Willoughby on upright bass, turning Dead tunes into acoustic jams. Playing Knuckleheads, the Westsider and around the region this winter."
+  },
+  {
+   "a": "KC Bones",
+   "k": null,
+   "s": "Grateful Dead tribute, Kansas City",
+   "b": "Formed in 2019 by KC players who stretch the Dead songbook out with fresh improv. Regulars at recordBar and summer patio shows. Next listed date is out in Wichita in April."
+  }
+ ],
+ "featured": {
+  "a": "Shakedown Strings",
+  "k": "shakedown-strings",
+  "line": "The Grateful Dead on fiddle, guitar and upright bass. Knuckleheads, Dec 26."
+ },
+ "extraArtists": [
+  {
+   "a": "KC Bones",
+   "note": "No Kansas City date listed right now. Next show: Apr 10, Wave, Wichita.",
+   "src": "https://nightout.com/performer/kc-bones-grateful-dead-tribute"
+  },
+  {
+   "a": "Yonder Mountain String Band",
+   "note": "No Kansas City date on their winter 2027 tour yet. Closest: Jan 15 and 16 at Cervantes', Denver.",
+   "src": "https://liveforlivemusic.com/news/yonder-mountain-string-band-2027-winter-tour/"
+  }
+ ],
+ "nearby": {
+  "shakedown-strings": [
+   "Jan 1 · Wichita Brewing Co., Wichita",
+   "Mar 5 · Wooly's, Des Moines"
+  ],
+  "trombone-shorty": [
+   "Feb 15 · Hoyt Sherman Place, Des Moines"
+  ]
+ },
+ "setlists": {
+  "shakedown-strings": {
+   "label": "Shakedown Strings · Dec 26 · Knuckleheads",
+   "note": "Grateful Dead songs arranged for strings. Our song pool is a fan guess, not the band's list.",
+   "pool": [
+    "Bertha",
+    "Shakedown Street",
+    "Sugaree",
+    "Scarlet Begonias",
+    "Fire on the Mountain",
+    "Friend of the Devil",
+    "Eyes of the World",
+    "Uncle John’s Band",
+    "Franklin’s Tower",
+    "Jack Straw",
+    "Deal",
+    "Tennessee Jed",
+    "China Cat Sunflower",
+    "I Know You Rider",
+    "Ripple",
+    "Brokedown Palace",
+    "Sugar Magnolia",
+    "Althea",
+    "Bird Song",
+    "Box of Rain",
+    "Dark Star",
+    "Terrapin Station",
+    "Cumberland Blues"
+   ],
+   "demo": {
+    "open": "Cumberland Blues",
+    "close": "Sugar Magnolia",
+    "enc": "Ripple",
+    "all": [
+     "Cumberland Blues",
+     "Friend of the Devil",
+     "Eyes of the World",
+     "China Cat Sunflower",
+     "I Know You Rider",
+     "Bird Song",
+     "Scarlet Begonias",
+     "Fire on the Mountain",
+     "Sugar Magnolia",
+     "Ripple"
+    ]
+   }
+  },
+  "lotus": {
+   "label": "Lotus · Jan 21 · The Bottleneck",
+   "note": "Instrumental jamtronica. Pool is a fan guess from their catalog.",
+   "pool": [
+    "Spiritualize",
+    "Tip of the Tongue",
+    "Bellwether",
+    "Umbilical Moonrise",
+    "Sid Sloan",
+    "Behind Midwest Storefronts",
+    "Age of Inexperience",
+    "Neon Tubes",
+    "Middle Road",
+    "Colorado",
+    "Grayrigg",
+    "Jump Off",
+    "Livingston Storm",
+    "Wax",
+    "Kodiak",
+    "Lead Paint Flashback"
+   ],
+   "demo": {
+    "open": "Umbilical Moonrise",
+    "close": "Spiritualize",
+    "enc": "Bellwether",
+    "all": [
+     "Umbilical Moonrise",
+     "Tip of the Tongue",
+     "Sid Sloan",
+     "Neon Tubes",
+     "Middle Road",
+     "Grayrigg",
+     "Behind Midwest Storefronts",
+     "Spiritualize",
+     "Bellwether"
+    ]
+   }
+  }
+ },
+ "words": {
+  "adj": [
+   "Smoky",
+   "Burnt End",
+   "Fountain",
+   "Westport",
+   "Crossroads",
+   "East Bottoms",
+   "Plaza",
+   "Union Station",
+   "Boulevard",
+   "Muddy",
+   "Cosmic",
+   "Swinging",
+   "18th & Vine",
+   "Shuttlecock",
+   "Barbecue",
+   "Blue Note",
+   "Midtown",
+   "Electric",
+   "River Market",
+   "Hazy",
+   "Two-Step",
+   "Big Sky",
+   "Cowtown",
+   "Prairie",
+   "Kaw River"
+  ],
+  "noun": [
+   "Fountain",
+   "Burnt End",
+   "Shuttlecock",
+   "Streetcar",
+   "Stockyard",
+   "Saxophone",
+   "Brisket",
+   "Bison",
+   "Cowboy",
+   "Mule",
+   "Catfish",
+   "Sunflower",
+   "Tornado",
+   "Prairie Dog",
+   "Railcar",
+   "Crown",
+   "Bluff",
+   "Sauce",
+   "Bridge",
+   "Pickle Chip",
+   "Steer",
+   "Pony",
+   "Heron",
+   "Possum",
+   "Lot Taco"
+  ],
+  "gigs": [
+   "Late set at Knuckleheads",
+   "Live at the Truman",
+   "Two sets at the Uptown",
+   "Free show on the Plaza",
+   "Fountain-side sunset set",
+   "Back room at recordBar",
+   "Jam session at 18th & Vine"
+  ]
+ },
+ "checked": "2026-12-20"
+}
