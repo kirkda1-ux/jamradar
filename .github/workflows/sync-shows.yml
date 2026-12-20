@@ -18,6 +18,9 @@ jobs:
       - run: node scripts/sync-ticketmaster.mjs stl
         env:
           TM_API_KEY: ${{ secrets.TM_API_KEY }}
+      - run: node scripts/sync-ticketmaster.mjs kc
+        env:
+          TM_API_KEY: ${{ secrets.TM_API_KEY }}
       - name: Commit if changed
         run: |
           if git diff --quiet; then echo "No changes"; exit 0; fi

@@ -5,7 +5,7 @@
  },
  "kc": {
   "name": "Kansas City",
-  "live": false
+  "live": true
  },
  "chi": {
   "name": "Chicago",

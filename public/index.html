@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jam Radar</title>
-<meta name="description" content="Jam band shows, tour tracking, daily trivia, band name votes and setlist predictions. Starting in St. Louis.">
+<meta name="description" content="Jam band shows, tour tracking, daily trivia, band name votes and setlist predictions. Now in St. Louis and Kansas City.">
 <meta property="og:title" content="Jam Radar">
 <meta property="og:description" content="What's jamming in your city tonight. Shows, trivia, setlist predictions and more.">
 <meta property="og:type" content="website">
@@ -61,7 +61,9 @@ h3{font-size:22px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 @keyframes sweep{to{transform:rotate(360deg)}}
 .sweep{transform-box:view-box;animation:sweep 6s linear infinite}
-@media (prefers-reduced-motion:reduce){.sweep{animation:none}}
+@keyframes spray{to{stroke-dashoffset:-12}}
+.spray{animation:spray 1.2s linear infinite}
+@media (prefers-reduced-motion:reduce){.sweep,.spray{animation:none}}
 .bet{display:flex;flex-direction:column;gap:12px}
 .bet .when{font-size:15px;color:var(--tan);font-weight:700}
 .bet h2{font-size:clamp(30px,3.6vw,42px)}
@@ -188,7 +190,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding-block:28px
     <ul class="shows" id="showList"></ul>
     <p class="small mute" style="margin:8px 0 0">"Tickets" goes to the venue's box office. "Resale" is for sold-out shows and can cost more than face value. Some ticket links earn Jam Radar a commission.</p>
     <div class="feat" id="feat"></div>
-    <h2 style="margin-top:28px">The St. Louis scene</h2>
+    <h2 style="margin-top:28px" id="sceneTitle">The St. Louis scene</h2>
     <p class="mute">Hometown bands worth knowing. Tap follow and their dates land in your tour tracker.</p>
     <div class="grid3" id="scene"></div>
   </section>
@@ -196,7 +198,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding-block:28px
   <!-- TOURS -->
   <section id="v-tours" class="view">
     <h1>Tour tracker</h1>
-    <p class="mute">Follow bands and see every St. Louis date in one feed, plus where they're playing nearby.</p>
+    <p class="mute" id="toursLede">Follow bands and see every St. Louis date in one feed, plus where they're playing nearby.</p>
     <div class="grid2" style="margin-top:16px">
       <div class="panel">
         <h3>Your feed</h3>
@@ -334,13 +336,15 @@ const TIP_URL = 'https://ko-fi.com/jamradar';
 // looks like 1100lAbC) below and every "Resale" link starts earning.
 // A show can set its own "resale" URL in the data file to point at an exact event page.
 const STUBHUB_CAMREF = '';
-const ADJ = ['Gooey', 'Toasted', 'Provel', 'Muddy', 'Flood Stage', 'Cosmic', 'Wandering', 'Soulard', 'Riverboat', 'Cahokia', 'Velvet', 'Barefoot', 'Spinning', 'Midnight', 'Forest Park', 'Katy Trail', 'Humid', 'Shaggy', 'Electric', 'Delmar', 'Gravois', 'Hazy', 'Southside', 'Big Muddy', 'Holy Hill'];
-const NOUN = ['Ravioli', 'Arch', 'Levee', 'Catfish', 'Mound', 'Barge', 'Bluff', 'Gazebo', 'Bear', 'Turtle', 'Floodwall', 'Gumbo', 'Tapestry', 'Sycamore', 'Paddlewheel', 'Drum Circle', 'Pretzel', 'Snow Cone', 'Custard', 'Butter Cake', 'Brick', 'Streetcar', 'Heron', 'Possum', 'Lot Taco'];
+const STL_ADJ = ['Gooey', 'Toasted', 'Provel', 'Muddy', 'Flood Stage', 'Cosmic', 'Wandering', 'Soulard', 'Riverboat', 'Cahokia', 'Velvet', 'Barefoot', 'Spinning', 'Midnight', 'Forest Park', 'Katy Trail', 'Humid', 'Shaggy', 'Electric', 'Delmar', 'Gravois', 'Hazy', 'Southside', 'Big Muddy', 'Holy Hill'];
+const STL_NOUN = ['Ravioli', 'Arch', 'Levee', 'Catfish', 'Mound', 'Barge', 'Bluff', 'Gazebo', 'Bear', 'Turtle', 'Floodwall', 'Gumbo', 'Tapestry', 'Sycamore', 'Paddlewheel', 'Drum Circle', 'Pretzel', 'Snow Cone', 'Custard', 'Butter Cake', 'Brick', 'Streetcar', 'Heron', 'Possum', 'Lot Taco'];
 const TPL = [
   (a, n) => `The ${a} ${n}s`, (a, n) => `${a} ${n} Orchestra`, (a, n, m) => `${n} & the ${a} ${m}s`, (a, n) => `${a} ${n} Revival`,
   (a, n) => `${a} ${n} String Band`, (a, n) => `${n} Fire Unit`, (a, n, m) => `${a} ${m} Experience`, (a, n) => `Sister ${n}`, (a, n) => `The ${n} Collective`, (a, n, m) => `${n}, ${m} & ${a}`
 ];
-const GIGS = ['Live at the Old Rock House', 'Two sets at the Pageant', 'Late night in the Duck Room', 'Free show at Forest Park', 'Riverfront sunset set', 'Back porch at the Atomic Garage'];
+const STL_GIGS = ['Live at the Old Rock House', 'Two sets at the Pageant', 'Late night in the Duck Room', 'Free show at Forest Park', 'Riverfront sunset set', 'Back porch at the Atomic Garage'];
+// Band name lab words. A city's data file can bring its own under "words": {adj, noun, gigs}.
+let ADJ = STL_ADJ, NOUN = STL_NOUN, GIGS = STL_GIGS;
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -402,6 +406,29 @@ const dateLabel = s => s.tba || (s.d.length > 1 ? `${s.d.length} nights from ${M
 const whenWord = d => d === 0 ? 'Tonight' : d === 1 ? 'Tomorrow' : d < 7 ? `In ${d} days` : d < 14 ? 'Next week' : `In ${Math.round(d / 7)} weeks`;
 
 /* ---------- RADAR ---------- */
+// Each city gets a little landmark at the centre of its radar. A city's data file picks one with "landmark".
+const LANDMARKS = {
+  // St. Louis: the Gateway Arch
+  arch: (cx, cy) => {
+    const aw = 18;
+    return `<path d="M${cx - aw},${cy + 12} Q${cx},${cy - 34} ${cx + aw},${cy + 12}" fill="none" stroke="#e9e2f0" stroke-width="5" stroke-linecap="round"/><path d="M${cx - aw + 2},${cy + 12} Q${cx},${cy - 30} ${cx + aw - 2},${cy + 12}" fill="none" stroke="#9c8fb0" stroke-width="1.5"/>`;
+  },
+  // Kansas City, the City of Fountains: a two-tier fountain with arcing jets
+  fountain: (cx, cy) => {
+    const b = cy + 12, w = '#8fd8ff';
+    const jet = (x2, y2, qx, qy) => `<path class="spray" d="M${cx},${cy - 14} Q${qx},${qy} ${x2},${y2}" fill="none" stroke="${w}" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 1"/>`;
+    return `<g aria-hidden="true">`
+      + jet(cx - 16, b - 3, cx - 12, cy - 30) + jet(cx + 16, b - 3, cx + 12, cy - 30)
+      + jet(cx - 8, cy - 2, cx - 5, cy - 22) + jet(cx + 8, cy - 2, cx + 5, cy - 22)
+      + `<line class="spray" x1="${cx}" y1="${cy - 4}" x2="${cx}" y2="${cy - 30}" stroke="${w}" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 2"/>`
+      + `<circle cx="${cx}" cy="${cy - 33}" r="2.2" fill="${w}"/>`
+      + `<path d="M${cx - 9},${cy - 3} Q${cx},${cy + 3} ${cx + 9},${cy - 3} Z" fill="#e9e2f0"/>`
+      + `<rect x="${cx - 2}" y="${cy - 1}" width="4" height="${b - cy - 2}" fill="#9c8fb0"/>`
+      + `<path d="M${cx - 21},${b - 3} L${cx + 21},${b - 3} L${cx + 17},${b + 4} L${cx - 17},${b + 4} Z" fill="#e9e2f0"/>`
+      + `<ellipse cx="${cx}" cy="${b - 3}" rx="21" ry="3" fill="${w}" opacity=".85"/>`
+      + `</g>`;
+  },
+};
 let selId = null;
 const svg = $('#radarSvg');
 const drawRadar = () => {
@@ -414,8 +441,7 @@ const drawRadar = () => {
   let h = rings.map(([d, l]) => `<circle cx="${cx}" cy="${cy}" r="${rr(d)}" fill="none" stroke="#4a3563" stroke-dasharray="${d === 7 ? '0' : '3 5'}"/><text x="${cx + 4}" y="${cy - rr(d) + 14}" fill="#c8b6d8" font-size="12" style="paint-order:stroke;stroke:#1d1029;stroke-width:4px">${l}</text>`).join('');
   h += `<line x1="${cx - R}" y1="${cy}" x2="${cx + R}" y2="${cy}" stroke="#3a2852"/><line x1="${cx}" y1="${cy - R}" x2="${cx}" y2="${cy + R}" stroke="#3a2852"/>`;
   h += `<g class="sweep" style="transform-origin:${cx}px ${cy}px"><path d="M${cx},${cy} L${cx + R},${cy} A${R},${R} 0 0,0 ${cx + R * Math.cos(-0.7)},${cy + R * Math.sin(-0.7)} Z" fill="#6fe3bf" opacity=".14"/><line x1="${cx}" y1="${cy}" x2="${cx + R}" y2="${cy}" stroke="#6fe3bf" stroke-width="2" opacity=".8"/></g>`;
-  const aw = 18;
-  h += `<path d="M${cx - aw},${cy + 12} Q${cx},${cy - 34} ${cx + aw},${cy + 12}" fill="none" stroke="#e9e2f0" stroke-width="5" stroke-linecap="round"/><path d="M${cx - aw + 2},${cy + 12} Q${cx},${cy - 30} ${cx + aw - 2},${cy + 12}" fill="none" stroke="#9c8fb0" stroke-width="1.5"/>`;
+  h += (LANDMARKS[C.landmark] || LANDMARKS.arch)(cx, cy);
   list.forEach((s, i) => {
     const ang = i * 2.39996 + 0.6;
     const r = rr(s.days), x = cx + r * Math.cos(ang), y = cy + r * Math.sin(ang), sz = 3 + s.jam * 1.6;
@@ -466,7 +492,7 @@ const selectShow = (id, scroll) => {
 
 let filter = 'all';
 const FILTERS = [['all', 'All shows'], ['week', 'Next 7 days'], ['local', 'Local bands'], ['touring', 'Touring acts'], ['jamgrass', 'Jamgrass'], ['funk', 'Funk'], ['going', "I'm going"]];
-const renderFilters = () => { $('#filters').innerHTML = FILTERS.map(([k, l]) => `<button data-f="${k}" aria-pressed="${filter === k}">${l}</button>`).join(''); };
+const renderFilters = () => { const up = upcoming(); $('#filters').innerHTML = FILTERS.filter(([k]) => ['all', 'week', 'going'].includes(k) || filter === k || up.some(s => s.tags.includes(k))).map(([k, l]) => `<button data-f="${k}" aria-pressed="${filter === k}">${l}</button>`).join(''); };
 const showRow = (s, extra = '') => {
   const v = venue(s), g = me.going.includes(s.id), f = me.follows.includes(s.id);
   return `<li class="show ${s.id === selId ? 'sel' : ''}" data-id="${esc(s.id)}">
@@ -687,6 +713,8 @@ $('#citySel').addEventListener('change', e => {
 
 const renderAll = () => {
   $('#radarTitle').textContent = `What's jamming in ${C.name}`;
+  $('#sceneTitle').textContent = `The ${C.name} scene`;
+  $('#toursLede').textContent = `Follow bands and see every ${C.name} date in one feed, plus where they're playing nearby.`;
   document.title = `Jam Radar · ${C.name}`;
   const b = bestBet(upcoming()); if (!selId || !upcoming().some(s => s.id === selId)) selId = b?.id;
   renderBet(upcoming().find(s => s.id === selId)); drawRadar(); renderFilters(); renderShows(); renderScene(); renderTours(); renderLB(); renderTrivia(); renderSetlist();
@@ -702,6 +730,7 @@ route();
     $('#citySel').innerHTML = Object.entries(CITIES).map(([k, c]) => `<option value="${esc(k)}" ${k === cityKey ? 'selected' : ''}>${esc(c.name)}${c.live ? '' : ' (soon)'}</option>`).join('');
     const [city, trivia, auto] = await Promise.all([loadJSON(`/data/${cityKey}.json`), loadJSON('/data/trivia.json'), loadJSON(`/data/${cityKey}-auto.json`).catch(() => null)]);
     C = city; TRIVIA = trivia; SETLISTS = city.setlists || {};
+    if (C.words) { ADJ = C.words.adj || ADJ; NOUN = C.words.noun || NOUN; GIGS = C.words.gigs || GIGS; spin(); }
     if (auto?.shows?.length) {
       const seen = new Set(C.shows.map(s => s.a.toLowerCase() + '|' + s.d[0]));
       const add = auto.shows.filter(s => !seen.has(s.a.toLowerCase() + '|' + s.d[0]));
