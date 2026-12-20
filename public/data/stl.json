@@ -4,35 +4,43 @@
  "venues": {
   "pageant": {
    "n": "The Pageant",
-   "area": "Delmar Loop"
+   "area": "Delmar Loop",
+   "box": "https://www.ticketmaster.com/the-pageant-tickets-saint-louis/venue/49766"
   },
   "orh": {
    "n": "Old Rock House",
-   "area": "Downtown"
+   "area": "Downtown",
+   "box": "https://oldrockhouse.com/concert-calendar/"
   },
   "duck": {
    "n": "Blueberry Hill Duck Room",
-   "area": "Delmar Loop"
+   "area": "Delmar Loop",
+   "box": "https://blueberryhill.com/"
   },
   "atomic": {
    "n": "Atomic Garage",
-   "area": "The Grove"
+   "area": "The Grove",
+   "box": "https://www.livenation.com/venue/rZ7HnEZ17_O4S/atomic-garage-events"
   },
   "offb": {
    "n": "Off Broadway",
-   "area": "Lemp"
+   "area": "Lemp",
+   "box": "https://www.offbroadwaystl.com/"
   },
   "sheldon": {
    "n": "The Sheldon",
-   "area": "Grand Center"
+   "area": "Grand Center",
+   "box": "https://www.thesheldon.org/"
   },
   "rose": {
    "n": "Rose Music Hall",
-   "area": "Columbia, MO"
+   "area": "Columbia, MO",
+   "box": "https://www.ticketmaster.com/rose-music-hall-tickets-columbia/venue/50714"
   },
   "sovereign": {
    "n": "The Sovereign",
-   "area": "St. Louis"
+   "area": "St. Louis",
+   "box": "https://oldrockhouse.com/thesovereign"
   },
   "chaifetz": {
    "n": "Chaifetz Arena",
@@ -40,7 +48,8 @@
   },
   "citywinery": {
    "n": "City Winery",
-   "area": "City Foundry"
+   "area": "City Foundry",
+   "box": "https://citywinery.com/pages/events/st-louis"
   }
  },
  "shows": [
@@ -387,7 +396,8 @@
    "jam": 5,
    "note": "Baltimore funk-jam favorites back at the Sovereign.",
    "src": "https://americanarenas.com/venue/the-sovereign/",
-   "price": "$30 adv / $35 dos"
+   "price": "$30 adv / $35 dos",
+   "tix": "https://www.etix.com/ticket/p/94425333/pigeons-playing-ping-pong-2027-tour-stlouis-the-sovereign"
   },
   {
    "id": "wong",

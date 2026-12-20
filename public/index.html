@@ -85,6 +85,7 @@ body:not(.ads-on) .ad{display:none}
 .show .act{display:flex;flex-direction:column;gap:6px;align-items:stretch}
 .show .act a,.show .act button{font-size:14px;text-align:center;text-decoration:none;padding:8px 12px;min-height:40px;border-radius:10px;white-space:nowrap}
 .show .act a{background:var(--sun);color:#2a1638;font-weight:700}
+.show .act a.resale{background:transparent;color:inherit;font-weight:400;border:1px dashed var(--line)}
 .show .act button{background:transparent;border:1px solid var(--line)}
 .show .act button[aria-pressed=true]{border-color:var(--pink);color:var(--pink)}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
@@ -185,6 +186,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding-block:28px
     </div>
     <div class="filters" id="filters"></div>
     <ul class="shows" id="showList"></ul>
+    <p class="small mute" style="margin:8px 0 0">"Tickets" goes to the venue's box office. "Resale" is for sold-out shows and can cost more than face value. Some ticket links earn Jam Radar a commission.</p>
     <div class="feat" id="feat"></div>
     <h2 style="margin-top:28px">The St. Louis scene</h2>
     <p class="mute">Hometown bands worth knowing. Tap follow and their dates land in your tour tracker.</p>
@@ -325,6 +327,13 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding-block:28px
 /* ---------- config ---------- */
 // Paste your Ko-fi, Buy Me a Coffee or Venmo link here to switch on the tip jar.
 const TIP_URL = 'https://ko-fi.com/jamradar';
+// Ticket links. The main button goes to the box office: a show's "tix", else its venue's "box", else its "src".
+// Ticketmaster, TicketWeb, Vivid Seats and SeatGeek links are turned into affiliate links
+// by the Impact tag in <head> once each program approves you. Nothing to paste here for those.
+// StubHub runs on Partnerize instead: paste your camref (from the Partnerize console,
+// looks like 1100lAbC) below and every "Resale" link starts earning.
+// A show can set its own "resale" URL in the data file to point at an exact event page.
+const STUBHUB_CAMREF = '';
 const ADJ = ['Gooey', 'Toasted', 'Provel', 'Muddy', 'Flood Stage', 'Cosmic', 'Wandering', 'Soulard', 'Riverboat', 'Cahokia', 'Velvet', 'Barefoot', 'Spinning', 'Midnight', 'Forest Park', 'Katy Trail', 'Humid', 'Shaggy', 'Electric', 'Delmar', 'Gravois', 'Hazy', 'Southside', 'Big Muddy', 'Holy Hill'];
 const NOUN = ['Ravioli', 'Arch', 'Levee', 'Catfish', 'Mound', 'Barge', 'Bluff', 'Gazebo', 'Bear', 'Turtle', 'Floodwall', 'Gumbo', 'Tapestry', 'Sycamore', 'Paddlewheel', 'Drum Circle', 'Pretzel', 'Snow Cone', 'Custard', 'Butter Cake', 'Brick', 'Streetcar', 'Heron', 'Possum', 'Lot Taco'];
 const TPL = [
@@ -337,6 +346,11 @@ const GIGS = ['Live at the Old Rock House', 'Two sets at the Pageant', 'Late nig
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const safeUrl = u => /^https:\/\//.test(u || '') ? esc(u) : '#';
+const boxUrl = s => s.tix || C.venues?.[s.v]?.box || s.src;
+const resaleUrl = s => {
+  const u = s.resale || `https://www.stubhub.com/secure/search?q=${encodeURIComponent(s.a)}`;
+  return STUBHUB_CAMREF && /^https:\/\/(www\.)?stubhub\.com\//.test(u) ? `https://stubhub.prf.hn/click/camref:${STUBHUB_CAMREF}/destination:${encodeURIComponent(u)}` : u;
+};
 const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
 const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -438,7 +452,8 @@ const renderBet = s => {
     <div class="small">Jam score ${meter(s.jam)} ${s.price ? `<span class="mute"> · ${esc(s.price)}</span>` : ''}</div>
     ${s.note ? `<p style="margin:0">${esc(s.note)}</p>` : ''}
     <div class="row" style="margin-top:auto">
-      <a class="btn" style="text-decoration:none" href="${safeUrl(s.tix || s.src)}" rel="noopener sponsored" target="_blank" data-aff="tickets">Tickets &amp; info</a>
+      <a class="btn" style="text-decoration:none" href="${safeUrl(boxUrl(s))}" rel="noopener sponsored" target="_blank" data-aff="tickets">Tickets &amp; info</a>
+      <a class="btn alt" style="text-decoration:none" href="${safeUrl(resaleUrl(s))}" rel="noopener sponsored" target="_blank" data-aff="resale" title="Resale tickets can cost more than face value">Resale</a>
       <button class="btn alt" data-going="${esc(s.id)}" aria-pressed="${me.going.includes(s.id)}">${me.going.includes(s.id) ? "I'm going ✓" : "I'm going"}</button>
     </div>
     ${!isBest && list.length ? `<button class="btn alt small" data-best style="align-self:flex-start;min-height:40px">Back to best bet</button>` : ''}`;
@@ -460,7 +475,7 @@ const showRow = (s, extra = '') => {
       <div class="small"><b>${esc(v.n)}</b> <span class="mute">· ${esc(v.area)}${s.t ? ' · ' + esc(s.t) : ''}${s.d.length > 1 ? ' · ' + esc(dateLabel(s)) : ''}${s.tba ? ' · ' + esc(s.tba) : ''}</span></div>
       <div style="margin-top:4px">${meter(s.jam)} ${tagChips(s)}</div>
       ${s.note ? `<div class="small mute" style="margin-top:4px">${esc(s.note)}</div>` : ''}</div>
-    <div class="act"><a href="${safeUrl(s.tix || s.src)}" rel="noopener sponsored" target="_blank" data-aff="tickets">Tickets</a><button data-going="${esc(s.id)}" aria-pressed="${g}">${g ? 'Going ✓' : 'Going?'}</button><button data-follow="${esc(s.id)}" aria-pressed="${f}">${f ? 'Following' : 'Follow'}</button></div>${extra}</li>`;
+    <div class="act"><a href="${safeUrl(boxUrl(s))}" rel="noopener sponsored" target="_blank" data-aff="tickets">Tickets</a><a class="resale" href="${safeUrl(resaleUrl(s))}" rel="noopener sponsored" target="_blank" data-aff="resale" title="Resale tickets can cost more than face value">Resale</a><button data-going="${esc(s.id)}" aria-pressed="${g}">${g ? 'Going ✓' : 'Going?'}</button><button data-follow="${esc(s.id)}" aria-pressed="${f}">${f ? 'Following' : 'Follow'}</button></div>${extra}</li>`;
 };
 const renderShows = () => {
   let list = upcoming();
