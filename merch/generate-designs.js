@@ -16,10 +16,13 @@ function radar(R, ink, center, big=false){
   s+=`<path d="M0 0 L${R*Math.cos(a0)} ${R*Math.sin(a0)} A${R} ${R} 0 0 1 ${R*Math.cos(a1)} ${R*Math.sin(a1)} Z" fill="url(#sw)"/>`;
   for (const f of [1,0.75,0.5,0.25]) s+=`<circle r="${R*f}" fill="none" stroke="${ink}" stroke-opacity="0.55" stroke-width="${R*0.012}" stroke-dasharray="${R*0.035} ${R*0.03}"/>`;
   s+=`<line x1="${-R}" y1="0" x2="${R}" y2="0" stroke="${ink}" stroke-opacity="0.35" stroke-width="${R*0.01}"/><line y1="${-R}" x1="0" y2="${R}" x2="0" stroke="${ink}" stroke-opacity="0.35" stroke-width="${R*0.01}"/>`;
-  s+=`<line x1="${big?R*0.4*Math.cos(a1):0}" y1="${big?R*0.4*Math.sin(a1):0}" x2="${R*Math.cos(a1)}" y2="${R*Math.sin(a1)}" stroke="${C.mint}" stroke-width="${R*0.022}" stroke-linecap="round"/>`;
+  s+=`<line x1="${big?R*0.34*Math.cos(a1):0}" y1="${big?R*0.34*Math.sin(a1):0}" x2="${R*Math.cos(a1)}" y2="${R*Math.sin(a1)}" stroke="${C.mint}" stroke-width="${R*0.022}" stroke-linecap="round"/>`;
   for(const [x,y,c] of dots){ if(big && Math.hypot(x,y)<0.42) continue; const r=R*(0.045+((x*7+y*3)%1+1)%1*0.025);
     s+=`<circle cx="${x*R}" cy="${y*R}" r="${r*1.9}" fill="${C[c]}" fill-opacity="0.28"/><circle cx="${x*R}" cy="${y*R}" r="${r}" fill="${C[c]}"/>`;}
-  s+=center(R);
+  if(big){ const light = ink==='#1c1029';
+    s+=`<defs><radialGradient id="disc" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="${light?'#ffffff':'#4a2f6b'}"/><stop offset="1" stop-color="${light?'#f3e6d2':'#24153a'}"/></radialGradient></defs>`;
+    s+=`<circle r="${R*0.34}" fill="url(#disc)" stroke="${C.mint}" stroke-width="${R*0.018}"/>`;
+    s+=`<g transform="scale(0.72)">${center(R)}</g>`; } else s+=center(R);
   return s;
 }
 const arch = ink => Object.assign(R => { const w=R*0.34,h=R*0.36; return `<path d="M${-w} ${h*0.35} C${-w*0.85} ${-h*1.2}, ${w*0.85} ${-h*1.2}, ${w} ${h*0.35}" fill="none" stroke="${ink}" stroke-width="${R*0.06}" stroke-linecap="round"/><path d="M${-w*0.72} ${h*0.35} C${-w*0.6} ${-h*0.82}, ${w*0.6} ${-h*0.82}, ${w*0.72} ${h*0.35}" fill="none" stroke="${C.mint}" stroke-width="${R*0.025}" stroke-linecap="round"/>`;},{big:true});
