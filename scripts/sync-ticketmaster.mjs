@@ -10,7 +10,11 @@ const city = process.argv[2] || 'stl';
 const mockIdx = process.argv.indexOf('--mock');
 const mock = mockIdx > 0 ? JSON.parse(await readFile(process.argv[mockIdx + 1], 'utf8')) : null;
 const key = process.env.TM_API_KEY;
-if (!key && !mock) { console.error('Set TM_API_KEY (free at developer.ticketmaster.com)'); process.exit(1); }
+if (!key && !mock) {
+  const msg = 'TM_API_KEY is not set. Get a free Consumer Key at developer.ticketmaster.com, then add it as a repository secret named TM_API_KEY (Settings > Secrets and variables > Actions).';
+  console.error(process.env.GITHUB_ACTIONS ? `::error title=Missing TM_API_KEY::${msg}` : msg);
+  process.exit(1);
+}
 
 const watch = JSON.parse(await readFile(`public/data/${city}-watchlist.json`, 'utf8'));
 const cityData = JSON.parse(await readFile(`public/data/${city}.json`, 'utf8'));
