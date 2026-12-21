@@ -650,15 +650,16 @@ const loadCrowd = async () => {
   } catch (e) { $('#slCrowd').innerHTML = '<p class="mute small">Crowd picks are unavailable right now.</p>'; }
 };
 const scoreOf = (p, real) => {
-  let s = 0; const all = real.all.map(x => x.toLowerCase()), eq = (a, b) => a && b && a.toLowerCase() === b.toLowerCase();
+  let s = 0; const norm = x => String(x).toLowerCase().replace(/[\u2018\u2019]/g, "'").trim();
+  const all = real.all.map(norm), eq = (a, b) => a && b && norm(a) === norm(b);
   if (eq(p.open, real.open)) s += 5; if (eq(p.close, real.close)) s += 5; if (eq(p.enc, real.enc)) s += 5;
-  p.also.forEach(x => { if (all.includes(x.toLowerCase())) s += 2; });
+  p.also.forEach(x => { if (all.includes(norm(x))) s += 2; });
   return s;
 };
 const renderResult = demo => {
   const real = demo ? SETLISTS[slId].demo : official[slId], p = slPick();
   if (!real) { $('#slResult').innerHTML = `<p class="mute small">Scoring opens once the real setlist is posted after the show.${p.locked ? ' Your picks are locked in.' : ''}</p>`; return; }
-  $('#slResult').innerHTML = `<div class="small mute">${demo ? 'Demo scoring with a made-up sample setlist' : 'Official setlist posted'}</div><div class="score">${scoreOf(p, real)}<span class="mute" style="font-size:24px"> / 25</span></div><p class="small" style="margin:6px 0 0"><b>Setlist:</b> ${real.all.filter((x, i) => !(i === real.all.length - 1 && x === real.enc)).map(esc).join(' › ')} <span class="mute">· E: ${esc(real.enc)}</span></p>`;
+  $('#slResult').innerHTML = `<div class="small mute">${demo ? (real.from ? `Demo scoring with ${esc(real.from)}${real.url ? ` · <a href="${esc(real.url)}" target="_blank" rel="noopener">setlist.fm</a>` : ''}` : 'Demo scoring with a made-up sample setlist') : 'Official setlist posted'}</div><div class="score">${scoreOf(p, real)}<span class="mute" style="font-size:24px"> / 25</span></div><p class="small" style="margin:6px 0 0"><b>Setlist:</b> ${real.all.filter((x, i) => !(i === real.all.length - 1 && x === real.enc)).map(esc).join(' › ')} <span class="mute">· E: ${esc(real.enc)}</span></p>`;
 };
 $('#slShow').addEventListener('change', e => { slId = e.target.value; renderSetlist(); });
 ['slOpen', 'slClose', 'slEnc'].forEach((id, i) => $('#' + id).addEventListener('change', e => { slPick()[['open', 'close', 'enc'][i]] = e.target.value; saveMe(); }));
@@ -746,8 +747,8 @@ route();
     CITIES = await loadJSON('/data/cities.json');
     if (!CITIES[cityKey]?.live) cityKey = 'stl';
     $('#citySel').innerHTML = Object.entries(CITIES).map(([k, c]) => `<option value="${esc(k)}" ${k === cityKey ? 'selected' : ''}>${esc(c.name)}${c.live ? '' : ' (soon)'}</option>`).join('');
-    const [city, trivia, auto] = await Promise.all([loadJSON(`/data/${cityKey}.json`), loadJSON('/data/trivia.json'), loadJSON(`/data/${cityKey}-auto.json`).catch(() => null)]);
-    C = city; TRIVIA = trivia; SETLISTS = city.setlists || {};
+    const [city, trivia, auto, sl] = await Promise.all([loadJSON(`/data/${cityKey}.json`), loadJSON('/data/trivia.json'), loadJSON(`/data/${cityKey}-auto.json`).catch(() => null), loadJSON(`/data/${cityKey}-setlists.json`).catch(() => null)]);
+    C = city; TRIVIA = trivia; SETLISTS = sl?.setlists || city.setlists || {};
     if (C.words) { ADJ = C.words.adj || ADJ; NOUN = C.words.noun || NOUN; GIGS = C.words.gigs || GIGS; spin(); }
     if (auto?.shows?.length) {
       const seen = new Set(C.shows.map(s => s.a.toLowerCase() + '|' + s.d[0]));

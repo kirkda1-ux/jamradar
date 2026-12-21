@@ -1,0 +1,106 @@
+{
+ "checked": "2026-12-21",
+ "setlists": {
+  "shakedown-strings": {
+   "label": "Shakedown Strings · Dec 26 · Knuckleheads",
+   "note": "Grateful Dead songs arranged for strings. Our song pool is a fan guess, not the band's list.",
+   "pool": [
+    "Bertha",
+    "Shakedown Street",
+    "Sugaree",
+    "Scarlet Begonias",
+    "Fire on the Mountain",
+    "Friend of the Devil",
+    "Eyes of the World",
+    "Uncle John’s Band",
+    "Franklin’s Tower",
+    "Jack Straw",
+    "Deal",
+    "Tennessee Jed",
+    "China Cat Sunflower",
+    "I Know You Rider",
+    "Ripple",
+    "Brokedown Palace",
+    "Sugar Magnolia",
+    "Althea",
+    "Bird Song",
+    "Box of Rain",
+    "Dark Star",
+    "Terrapin Station",
+    "Cumberland Blues"
+   ],
+   "demo": {
+    "open": "Cumberland Blues",
+    "close": "Sugar Magnolia",
+    "enc": "Ripple",
+    "all": [
+     "Cumberland Blues",
+     "Friend of the Devil",
+     "Eyes of the World",
+     "China Cat Sunflower",
+     "I Know You Rider",
+     "Bird Song",
+     "Scarlet Begonias",
+     "Fire on the Mountain",
+     "Sugar Magnolia",
+     "Ripple"
+    ]
+   }
+  },
+  "lotus": {
+   "label": "Lotus · Jan 21 · The Bottleneck",
+   "note": "Instrumental jamtronica. Pool comes from their real 2026 setlists (setlist.fm).",
+   "pool": [
+    "For the Summertime",
+    "Spiritualize",
+    "Sid",
+    "Bellwether",
+    "Wax",
+    "Wooly Mammoth",
+    "Age of Inexperience",
+    "Jump Off",
+    "Livingston Storm",
+    "Shimmer and Out",
+    "Flower Sermon",
+    "Catacombs",
+    "Wild Card",
+    "One Word",
+    "Spaghetti",
+    "Neon Tubes Pt. 1",
+    "Suntan (Shine a Light)",
+    "Bulletproof",
+    "Eats the Light",
+    "Old Cassette",
+    "Anti-Gravity (Neon Disco)",
+    "Sleep When We Are Dead",
+    "Move Too Fast",
+    "Suitcases",
+    "Gilded Age"
+   ],
+   "demo": {
+    "open": "For the Summertime",
+    "close": "Flower Sermon",
+    "enc": "Suitcases",
+    "all": [
+     "For the Summertime",
+     "Suntan (Shine a Light)",
+     "Bulletproof",
+     "Sodium Vapor",
+     "I've Been a Fool (Toy Guns)",
+     "When Our Nerves No Longer Twitch (Summer Night)",
+     "Eats the Light",
+     "Old Cassette",
+     "Anti-Gravity (Neon Disco)",
+     "Sleep When We Are Dead",
+     "White Light Fadeaway (Static Seeps)",
+     "Move Too Fast",
+     "Flower Sermon",
+     "Sid",
+     "Suitcases"
+    ],
+    "from": "their real setlist from Jul 16, 2026 at Ardmore Music Hall",
+    "url": "https://www.setlist.fm/setlist/lotus/2026/ardmore-music-hall-ardmore-pa-53737fc9.html"
+   }
+  }
+ }
+}
