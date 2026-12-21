@@ -50,15 +50,17 @@
    "n": "City Winery",
    "area": "City Foundry",
    "box": "https://citywinery.com/pages/events/st-louis"
+  },
+  "delmar": {
+   "n": "Delmar Hall",
+   "area": "Delmar Loop",
+   "box": "https://www.ticketmaster.com/delmar-hall-tickets-saint-louis/venue/50631"
   }
  },
  "shows": [
   {
    "id": "elmonstero",
    "d": [
-    "2026-12-17",
-    "2026-12-18",
-    "2026-12-19",
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
@@ -73,8 +75,24 @@
     "psychedelic"
    ],
    "jam": 4,
-   "note": "St. Louis' holiday Pink Floyd spectacle. Seven nights at the Pageant.",
+   "note": "St. Louis' holiday Pink Floyd spectacle. The last four nights of the Pageant run.",
    "src": "https://www.livenation.com/venue/KovZpZA6AJ7A/the-pageant-events"
+  },
+  {
+   "id": "funkybutt",
+   "d": [
+    "2026-12-23"
+   ],
+   "a": "Funky Butt Brass Band",
+   "v": "delmar",
+   "t": "8 PM",
+   "tags": [
+    "local",
+    "funk"
+   ],
+   "jam": 3,
+   "note": "St. Louis' own second-line party band throws its holiday bash two nights before Christmas.",
+   "src": "https://www.ticketmaster.com/delmar-hall-tickets-saint-louis/venue/50631"
   },
   {
    "id": "voodoo-mtb",
@@ -148,22 +166,6 @@
    "price": "$52.15"
   },
   {
-   "id": "laststop",
-   "d": [
-    "2027-01-08"
-   ],
-   "a": "The Last Stop",
-   "v": "orh",
-   "tags": [
-    "tribute"
-   ],
-   "jam": 3,
-   "price": "$20.50",
-   "note": "Dave Matthews Band tribute.",
-   "src": "https://www.stlmag.com/culture/music/the-big-st-louis-concert-list/",
-   "t": "8 PM"
-  },
-  {
    "id": "voodoo",
    "d": [
     "2027-01-08",
@@ -180,6 +182,22 @@
    "note": "Two nights of Talking Heads: Stop Making Sense.",
    "src": "https://www.livenation.com/venue/KovZpZA6AJ7A/the-pageant-events",
    "price": "$20 adv / $25 dos"
+  },
+  {
+   "id": "laststop",
+   "d": [
+    "2027-01-08"
+   ],
+   "a": "The Last Stop",
+   "v": "orh",
+   "tags": [
+    "tribute"
+   ],
+   "jam": 3,
+   "price": "$20.50",
+   "note": "Dave Matthews Band tribute.",
+   "src": "https://www.stlmag.com/culture/music/the-big-st-louis-concert-list/",
+   "t": "8 PM"
   },
   {
    "id": "voodoo-ccr",
@@ -232,6 +250,22 @@
    "tix": "https://www.ticketweb.com/event/voodoo-john-hartford-atomic-garage-tickets/15116473"
   },
   {
+   "id": "emmanuel",
+   "d": [
+    "2027-01-21",
+    "2027-01-22"
+   ],
+   "a": "Tommy Emmanuel",
+   "v": "sheldon",
+   "tags": [
+    "touring",
+    "acoustic"
+   ],
+   "jam": 3,
+   "note": "Two nights of jaw-dropping fingerstyle guitar in the Sheldon's famously warm room. Living In The Light Tour.",
+   "src": "https://www.thesheldon.org/"
+  },
+  {
    "id": "ballyhoo",
    "d": [
     "2027-01-22"
@@ -247,6 +281,39 @@
    "price": "$34.05",
    "note": "Reggae rock from Maryland. A good pick if you dig the One Drops side of town.",
    "src": "https://www.stlmag.com/culture/music/the-big-st-louis-concert-list/"
+  },
+  {
+   "id": "voodoo-20yearsgone",
+   "d": [
+    "2027-01-30"
+   ],
+   "a": "20 Years Gone: Sean Canan's Voodoo Players",
+   "sup": "Funky Butt Brass Band",
+   "v": "delmar",
+   "t": "7:30 PM",
+   "tags": [
+    "local",
+    "tribute"
+   ],
+   "jam": 3,
+   "note": "Two of St. Louis' busiest local crews share one stage.",
+   "src": "https://www.ticketmaster.com/delmar-hall-tickets-saint-louis/venue/50631"
+  },
+  {
+   "id": "hillbenders",
+   "d": [
+    "2027-01-30"
+   ],
+   "a": "The HillBenders",
+   "v": "rose",
+   "t": "8 PM",
+   "tags": [
+    "touring",
+    "bluegrass"
+   ],
+   "jam": 4,
+   "note": "Springfield, MO jamgrass crew best known for their bluegrass take on The Who's Tommy. Worth the drive to Columbia.",
+   "src": "https://www.ticketmaster.com/rose-music-hall-tickets-columbia/venue/50714"
   },
   {
    "id": "potter",
@@ -330,6 +397,23 @@
    "price": "$23 adv / $25 dos",
    "note": "The long-running Sublime tribute, always a party.",
    "src": "https://www.stlmag.com/culture/music/the-big-st-louis-concert-list/"
+  },
+  {
+   "id": "voodoo-marley",
+   "d": [
+    "2027-02-12"
+   ],
+   "a": "Voodoo Bob Marley",
+   "v": "delmar",
+   "t": "8 PM",
+   "tags": [
+    "local",
+    "tribute",
+    "reggae"
+   ],
+   "jam": 3,
+   "note": "The Voodoo Players take on the Bob Marley songbook. Same night as Badfish at the Pageant, a block apart.",
+   "src": "https://www.ticketmaster.com/delmar-hall-tickets-saint-louis/venue/50631"
   },
   {
    "id": "voodoo-hendrix",
@@ -418,6 +502,22 @@
    "src": "https://www.livenation.com/venue/KovZpZA6AJ7A/the-pageant-events"
   },
   {
+   "id": "pepper",
+   "d": [
+    "2027-03-10"
+   ],
+   "a": "Pepper",
+   "v": "delmar",
+   "t": "8 PM",
+   "tags": [
+    "touring",
+    "reggae"
+   ],
+   "jam": 2,
+   "note": "Kona reggae-rock trio, a midweek beach party in March.",
+   "src": "https://www.ticketmaster.com/delmar-hall-tickets-saint-louis/venue/50631"
+  },
+  {
    "id": "falcobook",
    "d": [
     "2027-03-12"
@@ -433,6 +533,23 @@
    "price": "from $42",
    "note": "Infamous Stringdusters guitarist and former bassist dig into the Garcia songbook, acoustic style.",
    "src": "https://www.stlmag.com/culture/music/the-big-st-louis-concert-list/"
+  },
+  {
+   "id": "ymsb",
+   "d": [
+    "2027-03-12"
+   ],
+   "a": "Yonder Mountain String Band",
+   "v": "sheldon",
+   "t": "8 PM",
+   "tags": [
+    "touring",
+    "bluegrass",
+    "jam"
+   ],
+   "jam": 5,
+   "note": "Jamgrass pioneers in an intimate concert hall. One night after their Kansas City stop.",
+   "src": "https://www.thesheldon.org/"
   },
   {
    "id": "greensky",
@@ -465,7 +582,8 @@
    "jam": 4,
    "price": "from $36.25",
    "note": "Jaw-dropping guitar improv in the best-sounding room in town.",
-   "src": "https://www.stlmag.com/culture/music/the-big-st-louis-concert-list/"
+   "src": "https://www.stlmag.com/culture/music/the-big-st-louis-concert-list/",
+   "t": "8 PM"
   },
   {
    "id": "billy",
@@ -504,7 +622,7 @@
    "a": "Aaron Kamm and the One Drops",
    "k": null,
    "s": "Reggae, river blues and improv, St. Louis",
-   "b": "Formed in 2009 by Metro East musicians, mixing roots reggae, Mississippi River blues and long improvised jams. A New Year’s Eve regular at the Old Rock House. No St. Louis date announced right now."
+   "b": "Formed in 2009 by Metro East musicians, mixing roots reggae, Mississippi River blues and long improvised jams. A New Year\u2019s Eve regular at the Old Rock House. No St. Louis date announced right now."
   },
   {
    "a": "Funky Butt Brass Band",
@@ -522,7 +640,7 @@
    "a": "Sean Canan's Voodoo Players",
    "k": "voodoo-dead",
    "s": "Tribute collective",
-   "b": "Rotating cast of St. Louis musicians reviving classic albums and bands live, from Talking Heads at the Pageant to a four-night Grateful Dead New Year’s run at Atomic."
+   "b": "Rotating cast of St. Louis musicians reviving classic albums and bands live, from Talking Heads at the Pageant to a four-night Grateful Dead New Year\u2019s run at Atomic."
   },
   {
    "a": "Old Salt Union",
@@ -539,7 +657,7 @@
  "extraArtists": [
   {
    "a": "Spafford",
-   "note": "No St. Louis date yet. Closest: Dec 12, Caribou Room, Nederland, CO.",
+   "note": "No St. Louis date announced yet.",
    "src": "https://www.jambase.com/article/spafford-tour-dates-2026-december"
   },
   {
@@ -555,17 +673,17 @@
  ],
  "nearby": {
   "greensky": [
-   "Mar 16 · Shipshewana, IN",
-   "Mar 19 · Ryman Auditorium, Nashville"
+   "Mar 16 \u00b7 Shipshewana, IN",
+   "Mar 19 \u00b7 Ryman Auditorium, Nashville"
   ],
   "pppp": [
-   "Mar 2 · The Waiting Room, Omaha",
-   "Mar 6 · Headliners, Louisville"
+   "Mar 2 \u00b7 The Waiting Room, Omaha",
+   "Mar 6 \u00b7 Headliners, Louisville"
   ]
  },
  "setlists": {
   "voodoo-dead": {
-   "label": "Voodoo Grateful Dead · Dec 31 · Atomic Garage",
+   "label": "Voodoo Grateful Dead \u00b7 Dec 31 \u00b7 Atomic Garage",
    "note": "New Year's Eve night of the four-night Dead run. Our song pool is a fan guess, not their official list.",
    "pool": [
     "Bertha",
@@ -573,13 +691,13 @@
     "Sugaree",
     "Scarlet Begonias",
     "Fire on the Mountain",
-    "Truckin’",
+    "Truckin\u2019",
     "Casey Jones",
     "Friend of the Devil",
     "Eyes of the World",
-    "Uncle John’s Band",
+    "Uncle John\u2019s Band",
     "Help on the Way",
-    "Franklin’s Tower",
+    "Franklin\u2019s Tower",
     "Jack Straw",
     "Deal",
     "Tennessee Jed",
@@ -618,7 +736,7 @@
    }
   },
   "elmonstero": {
-   "label": "El Monstero · Dec 21-26 · The Pageant",
+   "label": "El Monstero \u00b7 Dec 21-26 \u00b7 The Pageant",
    "note": "Pink Floyd songbook. Our pool is a fan guess. Score uses the first night they post.",
    "pool": [
     "Shine On You Crazy Diamond",
@@ -661,7 +779,7 @@
    }
   },
   "greensky": {
-   "label": "Greensky Bluegrass · Mar 18 · The Pageant",
+   "label": "Greensky Bluegrass \u00b7 Mar 18 \u00b7 The Pageant",
    "note": "Greensky originals plus a classic cover or two. Pool is a fan guess.",
    "pool": [
     "Windshield",
@@ -675,7 +793,7 @@
     "Demons",
     "Wings for Wheels",
     "Past My Prime",
-    "Can’t Stop Now",
+    "Can\u2019t Stop Now",
     "Worried About the Weather",
     "Miss September",
     "Merely Rain",
@@ -698,5 +816,5 @@
    }
   }
  },
- "checked": "2026-12-20"
+ "checked": "2026-12-21"
 }
