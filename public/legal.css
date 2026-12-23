@@ -2,3 +2,5 @@
 main{max-width:720px;margin:0 auto;padding:32px max(5vw,16px) 64px}a{color:#ffc94d}
 h1{font-family:Shrikhand,Georgia,serif;font-weight:400;font-size:40px;line-height:1.1;margin:16px 0}
 h2{font-size:20px;margin-top:32px}.mute{color:#c8b6d8}
+:focus-visible{outline:3px solid #ffc94d;outline-offset:3px}
+a,code{overflow-wrap:anywhere}
