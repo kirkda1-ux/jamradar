@@ -19,34 +19,45 @@
    COLOUR  deep plum night, sunflower for local bands, mint for touring acts, tangerine accent
    TYPE    Shrikhand for the poster lettering + DM Sans for everything you read
    LAYOUT  radar left, tonight's best bet right on a laptop; stacked radar then bet on a phone */
-:root{color-scheme:dark;--bg:#1c1029;--bg2:#271838;--card:#2f1e44;--line:#4a3563;--ink:#fbf2e4;--mute:#c8b6d8;--sun:#ffc94d;--mint:#6fe3bf;--tan:#ff7f3f;--pink:#ff5fa2}
+:root{color-scheme:dark;--bg:#1c1029;--bg2:#271838;--card:#2f1e44;--line:#4a3563;--edge:#8f77ab;--ink:#fbf2e4;--mute:#c8b6d8;--sun:#ffc94d;--mint:#6fe3bf;--tan:#ff7f3f;--pink:#ff5fa2}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
+html{scroll-padding-top:140px}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--sun)}
 button,select,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+/* Accessibility: .vh text is read by screen readers but not shown. --edge outlines controls at 3:1 or better; --line is only for decoration. */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-80px;z-index:40;background:var(--sun);color:#2a1638;font-weight:700;padding:12px 18px;border-radius:0 0 12px 12px}
+.skip:focus{top:0;outline-color:#2a1638;outline-offset:-6px}
+::placeholder{color:var(--mute);opacity:1}
+.err{color:var(--ink);border-left:4px solid var(--pink);padding-left:10px;margin:10px 0 0;font-weight:500}
+[aria-invalid=true]{border-color:var(--pink)!important}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 header{background:var(--bg2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:10px}
 .logo{font-family:Shrikhand,Georgia,serif;font-size:28px;line-height:1;color:var(--sun);text-decoration:none;margin-right:auto}
 .logo span{color:var(--tan)}
 .city{display:flex;align-items:center;gap:8px}
-.city select{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;font-size:16px}
-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
-nav a{flex:none;text-decoration:none;color:var(--mute);padding:9px 16px;border-radius:999px;border:1px solid var(--line);font-weight:500;min-height:44px;display:flex;align-items:center}
+.city select{background:var(--card);border:1px solid var(--edge);border-radius:999px;padding:8px 14px;min-height:44px;font-size:16px}
+nav{position:relative;display:flex;gap:6px;overflow-x:auto;padding:6px 6px 10px;margin:-6px -6px 0;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--mute);padding:9px 16px;border-radius:999px;border:1px solid var(--edge);font-weight:500;min-height:44px;display:flex;align-items:center}
 nav a[aria-current=page]{background:var(--sun);color:#2a1638;border-color:var(--sun)}
 h1,h2,h3{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
 h1{font-size:clamp(32px,5vw,48px)}
 h2{font-size:clamp(26px,3.4vw,34px)}
-h3{font-size:22px}
+h3,.h3{font-size:22px}
 .view{display:none;padding-block:24px 40px}
 .view.on{display:block}
 .mute{color:var(--mute)}
 .small{font-size:14px}
 .btn{background:var(--sun);color:#2a1638;border:0;border-radius:12px;padding:10px 18px;min-height:44px;font-weight:700}
-.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--edge)}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.btn,.show .act a,.show .act button,.vote,.lot,.shirt{position:relative}
 .btn.mint{background:var(--mint)}
 .btn:active{transform:translateY(1px)}
 .chip{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin:2px 4px 2px 0;white-space:nowrap}
@@ -58,23 +69,28 @@ h3{font-size:22px}
 .fig{position:relative;height:540px;background:radial-gradient(circle at 50% 50%,#2e1d47 0,#1a0f27 70%);border-radius:18px;border:1px solid var(--line);overflow:hidden}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .legend{position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--mute);display:flex;gap:12px;flex-wrap:wrap}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;forced-color-adjust:none}
+.legend i.touring{border-radius:0;transform:rotate(45deg) scale(.9)}
+.legend i.tribute{border-radius:0}
+.still{position:absolute;z-index:1;right:10px;top:10px;background:var(--bg2);border:1px solid var(--edge);border-radius:999px;padding:6px 14px;min-height:40px;font-size:14px}
+.still .ic{font-size:11px}
+.fig.paused .sweep,.fig.paused .spray{animation-play-state:paused}
 @keyframes sweep{to{transform:rotate(360deg)}}
 .sweep{transform-box:view-box;animation:sweep 6s linear infinite}
 @keyframes spray{to{stroke-dashoffset:-12}}
 .spray{animation:spray 1.2s linear infinite}
-@media (prefers-reduced-motion:reduce){.sweep,.spray{animation:none}}
+@media (prefers-reduced-motion:reduce){.sweep,.spray{animation:none}.still{display:none}.toast{transition:none}}
 .bet{display:flex;flex-direction:column;gap:12px}
 .bet .when{font-size:15px;color:var(--tan);font-weight:700}
 .bet h2{font-size:clamp(30px,3.6vw,42px)}
 .meter{display:inline-flex;gap:4px;vertical-align:middle}
-.meter b{width:12px;height:12px;border-radius:50%;background:var(--line)}
-.meter b.f{background:var(--tan)}
+.meter b{width:12px;height:12px;border-radius:50%;border:1px solid var(--edge);forced-color-adjust:none}
+.meter b.f{background:var(--tan);border-color:var(--tan)}
 /* Ad slots stay hidden until AdSense is approved; then add class "ads-on" to <body>. */
 body:not(.ads-on) .ad{display:none}
 .ad{border:1px dashed #7a6294;border-radius:14px;color:var(--mute);display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;padding:16px;margin:24px 0;min-height:90px;background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(255,255,255,.025) 12px 24px)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.filters button{background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px}
+.filters button{background:transparent;border:1px solid var(--edge);border-radius:999px;padding:8px 14px;min-height:44px}
 .filters button[aria-pressed=true]{background:var(--mint);color:#16261f;border-color:var(--mint);font-weight:700}
 .shows{list-style:none;padding:0;margin:0}
 .show{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
@@ -87,8 +103,8 @@ body:not(.ads-on) .ad{display:none}
 .show .act{display:flex;flex-direction:column;gap:6px;align-items:stretch}
 .show .act a,.show .act button{font-size:14px;text-align:center;text-decoration:none;padding:8px 12px;min-height:40px;border-radius:10px;white-space:nowrap}
 .show .act a{background:var(--sun);color:#2a1638;font-weight:700}
-.show .act a.resale{background:transparent;color:inherit;font-weight:400;border:1px dashed var(--line)}
-.show .act button{background:transparent;border:1px solid var(--line)}
+.show .act a.resale{background:transparent;color:inherit;font-weight:400;border:1px dashed var(--edge)}
+.show .act button{background:transparent;border:1px solid var(--edge)}
 .show .act button[aria-pressed=true]{border-color:var(--pink);color:var(--pink)}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 .grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
@@ -99,36 +115,36 @@ body:not(.ads-on) .ad{display:none}
 .poster{background:var(--tan);color:#2a1638;border-radius:18px;padding:clamp(20px,4vw,40px);min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden}
 .poster .nm{font-family:Shrikhand,Georgia,serif;font-size:clamp(34px,6vw,60px);line-height:1.02;text-wrap:balance;position:relative}
 .poster .sub{font-weight:700;margin-top:10px;position:relative}
-.poster svg{position:absolute;inset:0;width:100%;height:100%;opacity:.25}
+.poster svg{position:absolute;inset:0;width:100%;height:100%;opacity:.12}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-input[type=text],select,textarea{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;font-size:16px;width:100%}
+input[type=text],select,textarea{background:var(--bg2);border:1px solid var(--edge);border-radius:12px;padding:10px 12px;min-height:44px;font-size:16px;width:100%}
 .lb{list-style:none;padding:0;margin:0;counter-reset:n}
 .lb li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .lb li::before{counter-increment:n;content:counter(n);font-family:Shrikhand,serif;color:var(--tan);font-size:20px;text-align:center}
 .lb .nm{font-weight:700;overflow-wrap:anywhere}
-.vote{background:transparent;border:1px solid var(--line);border-radius:10px;min-height:44px;min-width:64px;padding:6px 10px;white-space:nowrap}
+.vote{background:transparent;border:1px solid var(--edge);border-radius:10px;min-height:44px;min-width:64px;padding:6px 10px;white-space:nowrap}
 .vote[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#2a1638;font-weight:700}
-.q{font-size:clamp(22px,3vw,30px);font-weight:700;line-height:1.2;text-wrap:balance;margin:8px 0 18px}
+.q{font-family:"DM Sans",system-ui,sans-serif;letter-spacing:0;font-size:clamp(22px,3vw,30px);font-weight:700;line-height:1.2;text-wrap:balance;margin:8px 0 18px}
 .opts{display:grid;gap:10px}
-.opts button{text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:52px;font-size:17px}
+.opts button{text-align:left;background:var(--bg2);border:1px solid var(--edge);border-radius:14px;padding:14px 16px;min-height:52px;font-size:17px}
 .opts button.right{background:var(--mint);color:#16261f;border-color:var(--mint);font-weight:700}
 .opts button.wrong{background:#5a2140;border-color:var(--pink)}
 .opts button:disabled{cursor:default}
 .streak{display:flex;align-items:baseline;gap:10px}
 .streak .big{font-family:Shrikhand,serif;font-size:clamp(56px,9vw,88px);line-height:1;color:var(--tan)}
 .days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin-top:12px}
-.days span{aspect-ratio:1;border-radius:6px;background:var(--bg2);border:1px solid var(--line)}
+.days span{aspect-ratio:1;border-radius:6px;background:var(--bg2);border:1px solid var(--edge);color:#1c1029;font-size:12px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .days span.y{background:var(--mint);border-color:var(--mint)}
 .days span.n{background:var(--pink);border-color:var(--pink)}
 .days span.t{outline:2px solid var(--sun)}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 label.l{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
 .pool{display:flex;flex-wrap:wrap;gap:8px}
-.pool button{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
+.pool button{background:var(--bg2);border:1px solid var(--edge);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
 .pool button[aria-pressed=true]{background:var(--sun);color:#2a1638;border-color:var(--sun);font-weight:700}
 .bars .r{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
 .bars .t{height:12px;border-radius:6px;background:var(--bg2);overflow:hidden}
-.bars .t i{display:block;height:100%;background:var(--mint)}
+.bars .t i{display:block;height:100%;background:var(--mint);forced-color-adjust:none}
 .bars .v{text-align:right;font-variant-numeric:tabular-nums}
 .score{font-family:Shrikhand,serif;font-size:56px;color:var(--sun);line-height:1}
 .lot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:18px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
@@ -141,23 +157,29 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding-block:28px
 .modal{position:fixed;inset:0;background:rgba(10,4,18,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
 .modal.on{display:flex}
 .modal .panel{max-width:420px;width:100%}
-.toast{white-space:nowrap;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--mint);color:#16261f;font-weight:700;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
+.toast{width:max-content;max-width:calc(100vw - 32px);text-align:center;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--mint);color:#16261f;font-weight:700;padding:10px 18px;border-radius:22px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
 .toast.on{opacity:1}
 .sample{font-size:13px;color:var(--mute);font-style:italic}
 @media (max-width:860px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.fig{height:340px}}
-@media (max-width:600px){.show{grid-template-columns:56px minmax(0,1fr)}.show .act{grid-column:2;flex-direction:row;flex-wrap:wrap}.date .d{font-size:28px}.slots{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr)}.logo{font-size:24px}header{position:static}.top{flex-wrap:nowrap}.city label{display:none}.city select{max-width:150px}}
+@media (max-width:600px){.show{grid-template-columns:56px minmax(0,1fr)}.show .act{grid-column:2;flex-direction:row;flex-wrap:wrap}.date .d{font-size:28px}.slots{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr)}.logo{font-size:24px}header{position:static}.top{flex-wrap:nowrap}.city label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.city select{max-width:150px}}
+@media (max-width:600px){.still{width:40px;padding:0}.still .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media (max-width:400px){.top{flex-wrap:wrap}}
+@media (max-width:600px),(max-height:560px){header{position:static}html{scroll-padding-top:16px}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8655203050754904" crossorigin="anonymous"></script>
 <script type="text/javascript">(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A8490838-6c95-41da-b568-022784f9a3861.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <header>
   <div class="wrap">
     <div class="top">
-      <a class="logo" href="/">Jam <span>Radar</span></a>
+      <a class="logo" href="/">Jam <span>Radar</span><span class="vh"> home</span></a>
       <div class="city">
         <label for="citySel" class="small mute">City</label>
-        <select id="citySel"></select>
+        <select id="citySel" aria-describedby="cityHint"></select>
+        <span class="vh" id="cityHint">Choosing a city opens that city's page.</span>
+        <button class="btn" id="cityGo" type="button" hidden>Go</button>
       </div>
     </div>
     <nav id="nav" aria-label="Sections">
@@ -166,29 +188,30 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding-block:28px
       <a href="#names">Band name lab</a>
       <a href="#trivia">Daily trivia</a>
       <a href="#setlist">Setlist predictor</a>
-      <a href="https://www.etsy.com/shop/KirkDrops?search_query=jam+radar" target="_blank" rel="noopener">Merch ↗</a>
+      <a href="https://www.etsy.com/shop/KirkDrops?search_query=jam+radar" target="_blank" rel="noopener">Merch <span aria-hidden="true">&nbsp;↗</span><span class="vh"> (opens in a new tab)</span></a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
   <!-- RADAR -->
   <section id="v-radar" class="view">
     <h1 id="radarTitle">What's jamming in St. Louis</h1>
     <div class="hero">
-      <div class="fig" id="radarFig" aria-label="Radar of upcoming shows. Closer to the centre means sooner.">
-        <svg id="radarSvg" role="img"></svg>
-        <div class="legend"><span><i style="background:var(--sun)"></i>Local band</span><span><i style="background:var(--mint)"></i>Touring act</span><span><i style="background:var(--tan)"></i>Tribute</span></div>
+      <div class="fig" id="radarFig" role="group" aria-label="Radar of upcoming shows. Closer to the center means sooner. The same shows are listed under Upcoming shows.">
+        <button class="still" id="still" type="button"><span class="ic" aria-hidden="true">❚❚</span> <span class="t">Pause motion</span></button>
+        <svg id="radarSvg"></svg>
+        <div class="legend"><span><i style="background:var(--sun)"></i>Local band</span><span><i class="touring" style="background:var(--mint)"></i>Touring act</span><span><i class="tribute" style="background:var(--tan)"></i>Tribute</span></div>
       </div>
       <div class="panel bet" id="bet"></div>
     </div>
     <div class="ad" data-slot="radar-top">Ad slot · 728×90 leaderboard (placeholder)</div>
     <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">
-      <h2>Upcoming shows</h2>
+      <h2 id="showsTitle" tabindex="-1">Upcoming shows</h2>
       <span class="small mute" id="showCount"></span>
     </div>
-    <div class="filters" id="filters"></div>
-    <ul class="shows" id="showList"></ul>
+    <div class="filters" id="filters" role="group" aria-label="Filter shows"></div>
+    <ul class="shows" id="showList" role="list"></ul>
     <p class="small mute" style="margin:8px 0 0">"Tickets" goes to the venue's box office. "Resale" is for sold-out shows and can cost more than face value. Some ticket links earn Jam Radar a commission.</p>
     <div class="feat" id="feat"></div>
     <h2 style="margin-top:28px" id="sceneTitle">The St. Louis scene</h2>
@@ -202,11 +225,13 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding-block:28px
     <p class="mute" id="toursLede">Follow bands and see every St. Louis date in one feed, plus where they're playing nearby.</p>
     <div class="grid2" style="margin-top:16px">
       <div class="panel">
-        <h3>Your feed</h3>
-        <ul class="shows" id="feed" style="margin-top:8px"></ul>
+        <h2 class="h3" id="feedTitle" tabindex="-1">Your feed</h2>
+        <ul class="shows" id="feed" role="list" style="margin-top:8px"></ul>
       </div>
       <div>
-        <input type="text" id="artistSearch" placeholder="Search bands" aria-label="Search bands">
+        <h2 class="vh">Find bands</h2>
+        <label class="l" for="artistSearch">Search bands</label>
+        <input type="text" id="artistSearch" autocomplete="off">
         <div class="grid3" id="artists" style="margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))"></div>
       </div>
     </div>
@@ -227,18 +252,22 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding-block:28px
           <button class="btn" id="spin">Spin a new name</button>
           <button class="btn mint" id="submitGen">Put it on the board</button>
         </div>
-        <a class="shirt" href="https://kirkdrops.etsy.com" target="_blank" rel="noopener">Want your band on a shirt? Browse lot tees on Shakedown Street →</a>
-        <form id="ownForm" class="row" style="flex-wrap:nowrap">
-          <input type="text" id="ownName" maxlength="40" placeholder="Or type your own band name" aria-label="Your own band name">
-          <button class="btn alt" type="submit">Add</button>
+        <a class="shirt" href="https://kirkdrops.etsy.com" target="_blank" rel="noopener">Want your band on a shirt? Browse lot tees on Shakedown Street <span aria-hidden="true">→</span><span class="vh"> (opens in a new tab)</span></a>
+        <form id="ownForm" style="margin-top:14px" novalidate>
+          <label class="l" for="ownName">Or type your own band name (3 to 40 characters)</label>
+          <div style="display:flex;gap:10px">
+            <input type="text" id="ownName" maxlength="40" autocomplete="off" aria-describedby="ownErr">
+            <button class="btn alt" type="submit">Add<span class="vh"> band name</span></button>
+          </div>
+          <p class="err" id="ownErr" role="alert" hidden></p>
         </form>
       </div>
       <div class="panel">
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
-          <h3>Leaderboard</h3>
+          <h2 class="h3">Leaderboard</h2>
           <span class="small mute" id="lbNote"></span>
         </div>
-        <ol class="lb" id="lb" style="margin-top:10px"></ol>
+        <ol class="lb" id="lb" role="list" style="margin-top:10px"></ol>
       </div>
     </div>
   </section>
@@ -249,15 +278,15 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding-block:28px
     <div class="grid2" style="margin-top:16px">
       <div class="panel">
         <div class="small mute" id="qMeta"></div>
-        <div class="q" id="qText"></div>
-        <div class="opts" id="qOpts"></div>
-        <p id="qExplain" class="mute" style="margin-bottom:0"></p>
+        <h2 class="q" id="qText" tabindex="-1"></h2>
+        <div class="opts" id="qOpts" role="group" aria-labelledby="qText"></div>
+        <p id="qExplain" class="mute" tabindex="-1" style="margin-bottom:0"></p>
         <div class="row" id="practiceRow" hidden><button class="btn alt" id="practice">Practice round (doesn't count)</button></div>
       </div>
       <div class="panel">
         <div class="streak"><span class="big" id="streakN">0</span><span>day streak</span></div>
         <p class="mute small" id="streakMeta" style="margin:4px 0 0"></p>
-        <div class="days" id="days" aria-label="Last 14 days"></div>
+        <div class="days" id="days" role="img" aria-label="Last 14 days"></div>
         <p class="small mute" style="margin-top:10px">A new question drops every day at midnight. Miss a day or a question and the streak resets.</p>
         <div class="ad" data-slot="trivia-side" style="margin-bottom:0">Sponsor slot · "Today's question brought to you by…" (placeholder)</div>
       </div>
@@ -268,28 +297,29 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding-block:28px
   <section id="v-setlist" class="view">
     <h1>Setlist predictor</h1>
     <div class="row" style="margin-top:12px">
-      <select id="slShow" aria-label="Pick a show" style="max-width:520px"></select>
+      <div style="width:100%;max-width:520px"><label class="l" for="slShow">Show</label><select id="slShow"></select></div>
     </div>
     <div class="grid2" style="margin-top:16px">
       <div class="panel">
         <p class="mute small" id="slNote" style="margin-top:0"></p>
         <div class="slots">
-          <div><label class="l" for="slOpen">Opener (5 pts)</label><select id="slOpen"></select></div>
-          <div><label class="l" for="slClose">Set closer (5 pts)</label><select id="slClose"></select></div>
-          <div><label class="l" for="slEnc">Encore (5 pts)</label><select id="slEnc"></select></div>
+          <div><label class="l" for="slOpen">Opener (5 pts)</label><select id="slOpen" aria-describedby="slErr"></select></div>
+          <div><label class="l" for="slClose">Set closer (5 pts)</label><select id="slClose" aria-describedby="slErr"></select></div>
+          <div><label class="l" for="slEnc">Encore (5 pts)</label><select id="slEnc" aria-describedby="slErr"></select></div>
         </div>
-        <p style="margin:18px 0 8px"><b>Also played</b> <span class="mute small">Pick up to 5, 2 pts each</span></p>
-        <div class="pool" id="slPool"></div>
+        <p style="margin:18px 0 8px"><b id="slPoolT">Also played</b> <span class="mute small" id="slPoolH">Pick up to 5, 2 pts each</span></p>
+        <div class="pool" id="slPool" role="group" aria-labelledby="slPoolT" aria-describedby="slPoolH"></div>
+        <p class="err" id="slErr" role="alert" hidden></p>
         <div class="row"><button class="btn" id="slSave">Lock in my picks</button><button class="btn alt" id="slDemo">Try demo scoring</button></div>
       </div>
       <div class="panel">
-        <h3>How the crowd is picking</h3>
+        <h2 class="h3">How the crowd is picking</h2>
         <div class="bars" id="slCrowd" style="margin-top:10px"></div>
         <div id="slResult" style="margin-top:18px"></div>
         <div id="slAdmin" hidden style="margin-top:18px;border-top:1px solid var(--line);padding-top:14px">
-          <b>Admin: enter the real setlist after the show</b>
-          <p class="small mute" style="margin:4px 0 8px">One song per line, in order. Start the encore line with E:</p>
-          <textarea id="slReal" rows="6"></textarea>
+          <label for="slReal"><b>Admin: enter the real setlist after the show</b></label>
+          <p class="small mute" id="slRealH" style="margin:4px 0 8px">One song per line, in order. Start the encore line with E:</p>
+          <textarea id="slReal" rows="6" aria-describedby="slRealH"></textarea>
           <div class="row"><button class="btn alt" id="slPost">Post official setlist</button></div>
         </div>
       </div>
@@ -300,34 +330,35 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding-block:28px
 <footer>
   <div class="wrap grid2">
     <div>
-      <h3>Keep the radar spinning</h3>
-      <p class="mute">Jam Radar is free and run by fans. Toss a few bucks in the tip jar on <a href="https://ko-fi.com/jamradar" target="_blank" rel="noopener">Ko-fi</a>.</p>
-      <div class="tips"><button class="btn" data-tip="3">$3</button><button class="btn" data-tip="5">$5</button><button class="btn" data-tip="10">$10</button></div>
+      <h2 class="h3">Keep the radar spinning</h2>
+      <p class="mute">Jam Radar is free and run by fans. Toss a few bucks in the tip jar on <a href="https://ko-fi.com/jamradar" target="_blank" rel="noopener">Ko-fi<span class="vh"> (opens in a new tab)</span></a>.</p>
+      <div class="tips" role="group" aria-label="Leave a tip"><button class="btn" data-tip="3">$3<span class="vh"> tip on Ko-fi (opens in a new tab)</span></button><button class="btn" data-tip="5">$5<span class="vh"> tip on Ko-fi (opens in a new tab)</span></button><button class="btn" data-tip="10">$10<span class="vh"> tip on Ko-fi (opens in a new tab)</span></button></div>
       <a class="lot" href="https://www.etsy.com/shop/KirkDrops?search_query=jam+radar" target="_blank" rel="noopener">
         <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 3"/><circle cx="24" cy="24" r="11" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 3"/><path d="M24 24L44 30A20 20 0 0 0 44 18Z" fill="var(--mint)" opacity=".5"/><circle cx="15" cy="15" r="3.5" fill="var(--sun)"/><circle cx="33" cy="13" r="3" fill="var(--mint)"/><circle cx="14" cy="33" r="3" fill="var(--pink)"/><circle cx="31" cy="34" r="3.5" fill="var(--tan)"/><circle cx="24" cy="24" r="3" fill="var(--sun)"/></svg>
-        <span><b>Jam Radar merch</b><span class="small mute">Radar tees and hoodies, including St. Louis Arch and Kansas City fountain designs. Every sale keeps the radar spinning.</span></span>
+        <span><b>Jam Radar merch</b><span class="small mute">Radar tees and hoodies, including St. Louis Arch and Kansas City fountain designs. Every sale keeps the radar spinning.</span><span class="vh"> (opens in a new tab)</span></span>
       </a>
       <a class="lot" href="https://kirkdrops.etsy.com" target="_blank" rel="noopener">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8l-10 7 5 8 5-3v20h20V20l5 3 5-8-10-7c-2 4-5 6-10 6s-8-2-10-6z" fill="var(--tan)"/><circle cx="24" cy="27" r="6" fill="none" stroke="#2a1638" stroke-width="3"/></svg>
-        <span><b>Shakedown Street</b><span class="small mute">Punny lot tees, hoodies and tapestries, made in St. Louis by the guy who runs Jam Radar.</span></span>
+        <span><b>Shakedown Street</b><span class="small mute">Punny lot tees, hoodies and tapestries, made in St. Louis by the guy who runs Jam Radar.</span><span class="vh"> (opens in a new tab)</span></span>
       </a>
     </div>
     <div class="small mute">
       <p style="margin-top:0" id="dataNote">Show data from venue calendars and listings. Always confirm with the venue before you go.</p>
       <p>Bands or venues: want a featured spot? Advertising and sponsor slots open soon.</p>
-      <p><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="mailto:hello@jamradar.live">hello@jamradar.live</a></p>
+      <p><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/accessibility">Accessibility</a> · <a href="mailto:hello@jamradar.live">hello@jamradar.live</a></p>
     </div>
   </div>
 </footer>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" aria-describedby="mBody">
   <div class="panel">
-    <h3 id="mTitle">Tip jar</h3>
+    <h2 class="h3" id="mTitle">Tip jar</h2>
     <p id="mBody" class="mute"></p>
     <button class="btn" id="mClose">Close</button>
   </div>
 </div>
-<div class="toast" id="toast" role="status"></div>
+<div class="toast" id="toast" aria-hidden="true"></div>
+<div class="vh" id="say" role="status"></div>
 
 <script>
 {
@@ -366,9 +397,31 @@ const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '
 const daysBetween = (a, b) => Math.round((b - a) / 864e5);
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const WK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1800); };
-const meter = n => `<span class="meter" aria-label="Jam score ${n} of 5">${[1, 2, 3, 4, 5].map(i => `<b class="${i <= n ? 'f' : ''}"></b>`).join('')}</span>`;
+const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 5000); say(msg); };
+// Reads a short message to screen readers without showing it.
+const say = msg => { const t = $('#say'); t.textContent = ''; clearTimeout(say.h); say.h = setTimeout(() => { t.textContent = msg; }, 100); };
+const NEWTAB = ' (opens in a new tab)';
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const glide = () => calm.matches ? 'auto' : 'smooth';
+const fieldError = (box, msg, fields) => { box.textContent = msg; box.hidden = !msg; fields.forEach(f => msg ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid')); if (msg) fields[0]?.focus(); };
+// Lists are redrawn from scratch after every tap. This puts keyboard focus back on the same control afterwards,
+// or on the section heading if that control is gone.
+const FOCUS_KEYS = ['data-going', 'data-follow', 'data-f', 'data-vote', 'data-opt', 'data-song', 'data-best', 'data-sel', 'data-aff', 'data-id'];
+const FOCUS_HOME = {bet: 'betTitle', feed: 'feedTitle', showList: 'showsTitle', qOpts: 'qExplain'};
+const keepFocus = fn => {
+  const a = document.activeElement, box = a && !a.id && a.closest('[id]'), key = box && FOCUS_KEYS.find(k => a.hasAttribute(k));
+  const row = key === 'data-aff' && a.closest('.show')?.dataset.id;
+  const at = (k, v) => `[${k}="${CSS.escape(v)}"]`;
+  const sel = key && (row ? at('data-id', row) + ' ' : '') + at(key, a.getAttribute(key)) + ':not(:disabled)';
+  fn();
+  if (!key || (a.isConnected && !a.disabled)) return;
+  (box.querySelector(sel) || document.getElementById(FOCUS_HOME[box.id]))?.focus({preventScroll: true});
+};
+const meter = n => `<span class="meter" role="img" aria-label="Jam score ${n} of 5">${[1, 2, 3, 4, 5].map(i => `<b class="${i <= n ? 'f' : ''}"></b>`).join('')}</span>`;
 const kind = s => s.tags.includes('tribute') ? 'tribute' : s.tags.includes('local') ? 'local' : 'touring';
+const KNAME = {local: 'local band', touring: 'touring act', tribute: 'tribute'};
+// Each kind of show has its own shape as well as its own color, so the radar still reads without color.
+const blip = (k, x, y, r) => k === 'touring' ? `<path d="M${x},${y - r * 1.2} L${x + r * 1.2},${y} L${x},${y + r * 1.2} L${x - r * 1.2},${y} Z"` : k === 'tribute' ? `<rect x="${x - r * .9}" y="${y - r * .9}" width="${r * 1.8}" height="${r * 1.8}"` : `<circle cx="${x}" cy="${y}" r="${r}"`;
 const KCOL = {local: 'var(--sun)', touring: 'var(--mint)', tribute: 'var(--tan)'};
 const store = {get: (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
 
@@ -436,7 +489,8 @@ const LANDMARKS = {
 };
 let selId = null;
 const svg = $('#radarSvg');
-const drawRadar = () => {
+const drawRadar = () => keepFocus(paintRadar);
+const paintRadar = () => {
   if (!C) return;
   const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
   const cx = W / 2, cy = H / 2 - 8, R = Math.min(W, H) / 2 - 26;
@@ -452,7 +506,7 @@ const drawRadar = () => {
     const r = rr(s.days), x = cx + r * Math.cos(ang), y = cy + r * Math.sin(ang), sz = 3 + s.jam * 1.6;
     const col = KCOL[kind(s)];
     const lx = x > cx ? x - sz - 8 : x + sz + 8, anc = x > cx ? 'end' : 'start';
-    h += `<g data-id="${esc(s.id)}" data-lx="${lx}" data-ly="${y + 5}" data-anc="${anc}" style="cursor:pointer" tabindex="0" role="button" aria-label="${esc(s.a)}, ${esc(dateLabel(s))}"><circle class="halo" cx="${x}" cy="${y}" r="${sz + 9}" fill="${col}" opacity=".12"/><circle class="dot" cx="${x}" cy="${y}" r="${sz}" fill="${col}" stroke="none" stroke-width="2"/></g>`;
+    h += `<g data-id="${esc(s.id)}" data-lx="${lx}" data-ly="${y + 5}" data-anc="${anc}" style="cursor:pointer" tabindex="0" role="button" aria-label="${esc(s.a)}, ${esc(dateLabel(s))}, ${KNAME[kind(s)]}"><circle class="halo" cx="${x}" cy="${y}" r="${sz + 9}" fill="${col}" opacity=".12"/>${blip(kind(s), x, y, sz)} class="dot" fill="${col}" stroke="none" stroke-width="2"/></g>`;
   });
   h += `<text id="radarLbl" fill="#fbf2e4" font-size="14" font-weight="700" pointer-events="none" style="paint-order:stroke;stroke:#1d1029;stroke-width:5px"></text>`;
   svg.innerHTML = h;
@@ -464,6 +518,7 @@ const markRadarSel = () => {
   let sel = null;
   svg.querySelectorAll('g[data-id]').forEach(g => {
     const on = g.dataset.id === selId; if (on) sel = g;
+    g.setAttribute('aria-pressed', on);
     g.querySelector('.halo').setAttribute('opacity', on ? .35 : .12);
     g.querySelector('.dot').setAttribute('stroke', on ? '#fff' : 'none');
   });
@@ -472,6 +527,9 @@ const markRadarSel = () => {
   lbl.setAttribute('x', sel.dataset.lx); lbl.setAttribute('y', sel.dataset.ly); lbl.setAttribute('text-anchor', sel.dataset.anc);
   lbl.textContent = s.a.length > 22 ? s.a.slice(0, 21) + '…' : s.a;
 };
+const setStill = on => { $('#radarFig').classList.toggle('paused', on); $('#still .ic').textContent = on ? '▶' : '❚❚'; $('#still .t').textContent = on ? 'Resume motion' : 'Pause motion'; };
+setStill(store.get('jamradar-still', false));
+$('#still').addEventListener('click', () => { const on = !$('#radarFig').classList.contains('paused'); setStill(on); store.set('jamradar-still', on); });
 const radarRO = new ResizeObserver(drawRadar); radarRO.observe(svg);
 svg.addEventListener('click', e => { const g = e.target.closest('g[data-id]'); if (g) selectShow(g.dataset.id, true); });
 svg.addEventListener('keydown', e => { const g = e.target.closest('g[data-id]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); selectShow(g.dataset.id, true); } });
@@ -484,28 +542,31 @@ const bestBet = list => {
 const tagChips = s => s.tags.map(t => `<span class="chip ${['local', 'touring', 'tribute'].includes(t) ? t : ''}">${esc(t)}</span>`).join('');
 const renderBet = s => {
   const list = upcoming();
-  if (!s) { $('#bet').innerHTML = '<h2>Quiet week</h2><p class="mute">No shows on the radar yet.</p>'; return; }
+  if (!s) { $('#bet').innerHTML = '<h2 id="betTitle" tabindex="-1">Quiet week</h2><p class="mute">No shows on the radar yet.</p>'; return; }
   const isBest = s.id === bestBet(list)?.id, tonight = s.days === 0, v = venue(s);
   $('#bet').innerHTML = `
     <span class="badge" style="align-self:flex-start">${isBest ? (tonight ? "Tonight's best bet" : 'Best bet this week') : 'On the radar'}</span>
     <div class="when">${esc(whenWord(s.days))} · ${esc(dateLabel(s))}${s.t ? ' · ' + esc(s.t) : ''}</div>
-    <h2>${esc(s.a)}</h2>
+    <h2 id="betTitle" tabindex="-1">${esc(s.a)}</h2>
     ${s.sup ? `<div class="mute">with ${esc(s.sup)}</div>` : ''}
     <div><b>${esc(v.n)}</b> <span class="mute">· ${esc(v.area)}</span></div>
     <div>${tagChips(s)}</div>
     <div class="small">Jam score ${meter(s.jam)} ${s.price ? `<span class="mute"> · ${esc(s.price)}</span>` : ''}</div>
     ${s.note ? `<p style="margin:0">${esc(s.note)}</p>` : ''}
     <div class="row" style="margin-top:auto">
-      <a class="btn" style="text-decoration:none" href="${safeUrl(boxUrl(s))}" rel="noopener sponsored" target="_blank" data-aff="tickets">Tickets &amp; info</a>
-      <a class="btn alt" style="text-decoration:none" href="${safeUrl(resaleUrl(s))}" rel="noopener sponsored" target="_blank" data-aff="resale" title="Resale tickets can cost more than face value">Resale</a>
-      <button class="btn alt" data-going="${esc(s.id)}" aria-pressed="${me.going.includes(s.id)}">${me.going.includes(s.id) ? "I'm going ✓" : "I'm going"}</button>
+      <a class="btn" style="text-decoration:none" href="${safeUrl(boxUrl(s))}" rel="noopener sponsored" target="_blank" data-aff="tickets">Tickets &amp; info<span class="vh"> for ${esc(s.a)}${NEWTAB}</span></a>
+      <a class="btn alt" style="text-decoration:none" href="${safeUrl(resaleUrl(s))}" rel="noopener sponsored" target="_blank" data-aff="resale" title="Resale tickets can cost more than face value">Resale<span class="vh"> for ${esc(s.a)}${NEWTAB}</span></a>
+      <button class="btn alt" data-going="${esc(s.id)}" aria-pressed="${me.going.includes(s.id)}">I'm going${me.going.includes(s.id) ? '<span aria-hidden="true"> ✓</span>' : ''}<span class="vh"> to ${esc(s.a)}</span></button>
     </div>
     ${!isBest && list.length ? `<button class="btn alt small" data-best style="align-self:flex-start;min-height:40px">Back to best bet</button>` : ''}`;
 };
 const selectShow = (id, scroll) => {
-  selId = id; markRadarSel(); renderBet(upcoming().find(s => s.id === id));
+  selId = id; markRadarSel(); keepFocus(() => renderBet(upcoming().find(s => s.id === id)));
   document.querySelectorAll('.show').forEach(li => li.classList.toggle('sel', li.dataset.id === id));
-  if (scroll && innerWidth < 860) $('#bet').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  if (scroll) {
+    const s = upcoming().find(x => x.id === id); if (s) say(`${s.a}, ${dateLabel(s)}, ${venue(s).n}. Details and tickets follow the radar.`);
+    if (innerWidth < 860) $('#bet').scrollIntoView({behavior: glide(), block: 'nearest'});
+  }
 };
 
 let filter = 'all';
@@ -519,7 +580,7 @@ const showRow = (s, extra = '') => {
       <div class="small"><b>${esc(v.n)}</b> <span class="mute">· ${esc(v.area)}${s.t ? ' · ' + esc(s.t) : ''}${s.d.length > 1 ? ' · ' + esc(dateLabel(s)) : ''}${s.tba ? ' · ' + esc(s.tba) : ''}</span></div>
       <div style="margin-top:4px">${meter(s.jam)} ${tagChips(s)}</div>
       ${s.note ? `<div class="small mute" style="margin-top:4px">${esc(s.note)}</div>` : ''}</div>
-    <div class="act"><a href="${safeUrl(boxUrl(s))}" rel="noopener sponsored" target="_blank" data-aff="tickets">Tickets</a><a class="resale" href="${safeUrl(resaleUrl(s))}" rel="noopener sponsored" target="_blank" data-aff="resale" title="Resale tickets can cost more than face value">Resale</a><button data-going="${esc(s.id)}" aria-pressed="${g}">${g ? 'Going ✓' : 'Going?'}</button><button data-follow="${esc(s.id)}" aria-pressed="${f}">${f ? 'Following' : 'Follow'}</button></div>${extra}</li>`;
+    <div class="act"><a href="${safeUrl(boxUrl(s))}" rel="noopener sponsored" target="_blank" data-aff="tickets">Tickets<span class="vh"> for ${esc(s.a)}${NEWTAB}</span></a><a class="resale" href="${safeUrl(resaleUrl(s))}" rel="noopener sponsored" target="_blank" data-aff="resale" title="Resale tickets can cost more than face value">Resale<span class="vh"> for ${esc(s.a)}${NEWTAB}</span></a><button data-going="${esc(s.id)}" aria-pressed="${g}">${g ? 'Going<span aria-hidden="true"> ✓</span>' : 'Going<span aria-hidden="true">?</span>'}<span class="vh"> to ${esc(s.a)}</span></button><button data-follow="${esc(s.id)}" aria-pressed="${f}">${f ? 'Following' : 'Follow'}<span class="vh"> ${esc(s.a)}</span></button></div>${extra}</li>`;
 };
 const renderShows = () => {
   let list = upcoming();
@@ -532,9 +593,9 @@ const renderShows = () => {
 };
 const renderScene = () => {
   const f = C.featured;
-  $('#feat').innerHTML = f ? `<span class="badge">Featured band</span><div><h3>${esc(f.a)}</h3><div class="small mute">${esc(f.line)}</div></div><button class="btn" data-sel="${esc(f.k)}">See the show</button>` : '';
+  $('#feat').innerHTML = f ? `<span class="badge">Featured band</span><div><h3>${esc(f.a)}</h3><div class="small mute">${esc(f.line)}</div></div><button class="btn" data-sel="${esc(f.k)}">See the show<span class="vh"> by ${esc(f.a)}</span></button>` : '';
   $('#feat').hidden = !f;
-  $('#scene').innerHTML = (C.scene || []).map(b => `<div class="band"><h3>${esc(b.a)}</h3><div class="small" style="color:var(--sun)">${esc(b.s)}</div><p class="small mute" style="margin:8px 0">${esc(b.b)}</p>${b.k ? `<button class="btn alt small" data-follow="${esc(b.k)}" aria-pressed="${me.follows.includes(b.k)}" style="min-height:40px">${me.follows.includes(b.k) ? 'Following' : 'Follow'}</button>` : '<span class="small mute">No date announced</span>'}</div>`).join('');
+  $('#scene').innerHTML = (C.scene || []).map(b => `<div class="band"><h3>${esc(b.a)}</h3><div class="small" style="color:var(--sun)">${esc(b.s)}</div><p class="small mute" style="margin:8px 0">${esc(b.b)}</p>${b.k ? `<button class="btn alt small" data-follow="${esc(b.k)}" aria-pressed="${me.follows.includes(b.k)}" style="min-height:40px">${me.follows.includes(b.k) ? 'Following' : 'Follow'}<span class="vh"> ${esc(b.a)}</span></button>` : '<span class="small mute">No date announced</span>'}</div>`).join('');
 };
 
 /* ---------- TOURS ---------- */
@@ -546,9 +607,9 @@ const renderTours = () => {
     return showRow(s, nb ? `<div class="small mute" style="grid-column:2/-1">Also nearby: ${nb.map(esc).join(' · ')}</div>` : '');
   }).join('') : '<li class="mute" style="padding:12px 0">Follow a band and their dates show up here, soonest first.</li>';
   const arts = up.map(s => ({k: s.id, a: s.a, sub: `${dateLabel(s)} · ${venue(s).n}`})).concat((C.extraArtists || []).map(x => ({k: null, a: x.a, sub: x.note, src: x.src})));
-  $('#artists').innerHTML = arts.filter(x => x.a.toLowerCase().includes(q)).map(x => `<div class="band"><h3 style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:18px">${esc(x.a)}</h3><div class="small mute" style="margin:4px 0 10px">${esc(x.sub)}</div>${x.k ? `<button class="btn ${me.follows.includes(x.k) ? 'mint' : 'alt'}" data-follow="${esc(x.k)}" aria-pressed="${me.follows.includes(x.k)}" style="min-height:40px">${me.follows.includes(x.k) ? 'Following ✓' : 'Follow'}</button>` : `<a class="small" href="${safeUrl(x.src)}" target="_blank" rel="noopener">See tour dates</a>`}</div>`).join('') || '<p class="mute">No band matches that search.</p>';
+  $('#artists').innerHTML = arts.filter(x => x.a.toLowerCase().includes(q)).map(x => `<div class="band"><h3 style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:18px">${esc(x.a)}</h3><div class="small mute" style="margin:4px 0 10px">${esc(x.sub)}</div>${x.k ? `<button class="btn ${me.follows.includes(x.k) ? 'mint' : 'alt'}" data-follow="${esc(x.k)}" aria-pressed="${me.follows.includes(x.k)}" style="min-height:40px">${me.follows.includes(x.k) ? 'Following<span aria-hidden="true"> ✓</span>' : 'Follow'}<span class="vh"> ${esc(x.a)}</span></button>` : `<a class="small" href="${safeUrl(x.src)}" target="_blank" rel="noopener">See tour dates<span class="vh"> for ${esc(x.a)}${NEWTAB}</span></a>`}</div>`).join('') || '<p class="mute">No band matches that search.</p>';
 };
-$('#artistSearch').addEventListener('input', renderTours);
+$('#artistSearch').addEventListener('input', () => { renderTours(); const n = $('#artists').querySelectorAll('.band').length; say(`${n} ${n === 1 ? 'band' : 'bands'} found`); });
 
 /* ---------- NAMES ---------- */
 let gen = {n: 'Toasted Ravioli Orchestra'}, board = [], mine = new Set();
@@ -564,14 +625,15 @@ const loadBoard = async () => {
   catch (e) { online = false; }
   renderLB();
 };
+// Resolves to an error message, or '' once the name is on the board.
 const addName = async n => {
   n = n.trim().replace(/\s+/g, ' ').slice(0, 40);
-  if (n.length < 3) { toast('Give it at least 3 letters'); return; }
-  try { await api('names', {method: 'POST', body: {name: n, city: cityKey}}); toast('On the board!'); loadBoard(); }
-  catch (e) { toast(e.status === 409 ? 'Already on the board. Vote for it!' : e.message || "Couldn't reach the board"); }
+  if (n.length < 3) return 'Give your band name at least 3 letters.';
+  try { await api('names', {method: 'POST', body: {name: n, city: cityKey}}); toast('On the board!'); loadBoard(); return ''; }
+  catch (e) { return e.status === 409 ? 'Already on the board. Vote for it!' : e.message || "Couldn't reach the board"; }
 };
-$('#submitGen').addEventListener('click', () => addName(gen.n));
-$('#ownForm').addEventListener('submit', e => { e.preventDefault(); addName($('#ownName').value); $('#ownName').value = ''; });
+$('#submitGen').addEventListener('click', async () => { const err = await addName(gen.n); if (err) toast(err); });
+$('#ownForm').addEventListener('submit', async e => { e.preventDefault(); const f = $('#ownName'), err = await addName(f.value); fieldError($('#ownErr'), err, [f]); if (!err) f.value = ''; });
 let voteBusy = false;
 const toggleVote = async id => {
   if (voteBusy) return; voteBusy = true;
@@ -580,9 +642,10 @@ const toggleVote = async id => {
   try { await api('votes', {method: 'POST', body: {nameId: id, on}}); } catch (e) { on ? mine.delete(id) : mine.add(id); if (row) row.votes -= on ? 1 : -1; renderLB(); toast("Vote didn't go through"); }
   voteBusy = false;
 };
-const renderLB = () => {
+const renderLB = () => keepFocus(paintLB);
+const paintLB = () => {
   const list = board.slice().sort((a, b) => b.votes - a.votes || b.ts - a.ts).slice(0, 25);
-  $('#lb').innerHTML = list.length ? list.map(n => `<li><span class="nm">${esc(n.name)}</span><button class="vote" data-vote="${esc(n.id)}" aria-pressed="${mine.has(n.id)}" aria-label="Vote for ${esc(n.name)}">▲ ${Number(n.votes) || 0}</button></li>`).join('') : `<li style="display:block" class="mute">${online ? 'No names yet. Spin one and put it on the board.' : "Can't reach the leaderboard right now."}</li>`;
+  $('#lb').innerHTML = list.length ? list.map(n => `<li><span class="nm">${esc(n.name)}</span><button class="vote" data-vote="${esc(n.id)}" aria-pressed="${mine.has(n.id)}" ><span aria-hidden="true">▲ </span>${Number(n.votes) || 0}<span class="vh"> ${Number(n.votes) === 1 ? 'vote' : 'votes'}, vote for ${esc(n.name)}</span></button></li>`).join('') : `<li style="display:block" class="mute">${online ? 'No names yet. Spin one and put it on the board.' : "Can't reach the leaderboard right now."}</li>`;
   $('#lbNote').textContent = 'Everyone sees these votes';
 };
 $('#lb').addEventListener('click', e => { const b = e.target.closest('[data-vote]'); if (b) toggleVote(b.dataset.vote); });
@@ -590,16 +653,17 @@ $('#lb').addEventListener('click', e => { const b = e.target.closest('[data-vote
 /* ---------- TRIVIA ---------- */
 const epochDay = d => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
 let practice = null;
-const renderTrivia = () => {
+const renderTrivia = () => keepFocus(paintTrivia);
+const paintTrivia = () => {
   if (!TRIVIA.length) return;
   const t = today(), k = dayKey(t), Q = practice ?? TRIVIA[epochDay(t) % TRIVIA.length];
   const done = me.trivia.log[k], answered = practice ? practice.ans : done;
   $('#qMeta').innerHTML = practice ? 'Practice round · <a href="#trivia" id="backDaily">back to daily</a>' : esc(`Question of the day · ${WK[t.getDay()]}, ${MON[t.getMonth()]} ${t.getDate()}`);
   $('#qText').textContent = Q.q;
   $('#qOpts').innerHTML = Q.o.map((o, i) => {
-    let c = '';
-    if (answered) { if (i === Q.a) c = 'right'; else if (answered.pick === i) c = 'wrong'; }
-    return `<button data-opt="${i}" class="${c}" ${answered ? 'disabled' : ''}>${esc(o)}</button>`;
+    let c = '', tag = '';
+    if (answered) { if (i === Q.a) { c = 'right'; tag = answered.pick === i ? 'Your answer, correct' : 'Correct answer'; } else if (answered.pick === i) { c = 'wrong'; tag = 'Your answer'; } }
+    return `<button data-opt="${i}" class="${c}" ${answered ? 'disabled' : ''}>${esc(o)}${tag ? ` <span class="small" style="font-weight:400"><span aria-hidden="true">${c === 'right' ? '✓' : '✗'}</span> ${tag}</span>` : ''}</button>`;
   }).join('');
   $('#qExplain').textContent = answered ? (answered.ok ? 'Nailed it. ' : 'Not quite. ') + Q.x : '';
   $('#practiceRow').hidden = !done;
@@ -607,7 +671,9 @@ const renderTrivia = () => {
   let streak = me.trivia.streak; if (me.trivia.last && me.trivia.last !== k && me.trivia.last !== y) streak = 0;
   $('#streakN').textContent = streak;
   $('#streakMeta').textContent = `Best: ${me.trivia.best} · ${Object.values(me.trivia.log).filter(x => x.ok).length} correct all time`;
-  $('#days').innerHTML = Array.from({length: 14}, (_, i) => { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - 13 + i), e = me.trivia.log[dayKey(d)]; return `<span class="${e ? (e.ok ? 'y' : 'n') : ''} ${i === 13 ? 't' : ''}" title="${MON[d.getMonth()]} ${d.getDate()}"></span>`; }).join('');
+  $('#days').innerHTML = Array.from({length: 14}, (_, i) => { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - 13 + i), e = me.trivia.log[dayKey(d)]; return `<span class="${e ? (e.ok ? 'y' : 'n') : ''} ${i === 13 ? 't' : ''}" title="${MON[d.getMonth()]} ${d.getDate()}">${e ? (e.ok ? '✓' : '✗') : ''}</span>`; }).join('');
+  const ds = [...$('#days').children], hit = ds.filter(x => x.classList.contains('y')).length, miss = ds.filter(x => x.classList.contains('n')).length;
+  $('#days').setAttribute('aria-label', `Last 14 days: ${hit} correct, ${miss} missed, ${14 - hit - miss} not played`);
 };
 $('#qOpts').addEventListener('click', e => {
   const b = e.target.closest('[data-opt]'); if (!b) return;
@@ -621,8 +687,8 @@ $('#qOpts').addEventListener('click', e => {
   me.trivia.best = Math.max(me.trivia.best, me.trivia.streak); me.trivia.last = k;
   saveMe(); renderTrivia(); toast(ok ? `Correct! Streak: ${me.trivia.streak}` : 'Streak reset. Back tomorrow!');
 });
-$('#practice').addEventListener('click', () => { practice = Object.assign({}, TRIVIA[Math.floor(Math.random() * TRIVIA.length)]); renderTrivia(); });
-$('#qMeta').addEventListener('click', e => { if (e.target.id === 'backDaily') { e.preventDefault(); practice = null; renderTrivia(); } });
+$('#practice').addEventListener('click', () => { practice = Object.assign({}, TRIVIA[Math.floor(Math.random() * TRIVIA.length)]); renderTrivia(); $('#qText').focus(); });
+$('#qMeta').addEventListener('click', e => { if (e.target.id === 'backDaily') { e.preventDefault(); practice = null; renderTrivia(); $('#qText').focus(); } });
 
 /* ---------- SETLIST ---------- */
 let slId = null, official = {};
@@ -670,11 +736,13 @@ $('#slPool').addEventListener('click', e => {
   b.setAttribute('aria-pressed', p.also.includes(s)); saveMe();
 });
 $('#slSave').addEventListener('click', async () => {
-  const p = slPick(); if (!p.open || !p.close || !p.enc) { toast('Pick an opener, closer and encore'); return; }
+  const p = slPick(); const need = [['open', 'slOpen', 'an opener'], ['close', 'slClose', 'a set closer'], ['enc', 'slEnc', 'an encore']], gaps = need.filter(([k]) => !p[k]);
+  fieldError($('#slErr'), '', need.map(x => $('#' + x[1])));
+  if (gaps.length) { fieldError($('#slErr'), `Pick ${new Intl.ListFormat('en').format(gaps.map(x => x[2]))} before you lock in.`, gaps.map(x => $('#' + x[1]))); return; }
   try { await api('preds', {method: 'PUT', body: {show: slId, picks: p}}); p.locked = true; saveMe(); loadCrowd(); renderResult(); toast('Picks locked in!'); }
   catch (e) { toast(e.message || "Couldn't save your picks"); }
 });
-$('#slDemo').addEventListener('click', () => renderResult(true));
+$('#slDemo').addEventListener('click', () => { renderResult(true); const n = $('#slResult .score'); if (n) say(`Demo score: ${n.textContent.replace('/', 'out of')}`); });
 $('#slPost').addEventListener('click', async () => {
   const lines = $('#slReal').value.split('\n').map(x => x.trim()).filter(Boolean);
   const encL = lines.find(l => /^E:/i.test(l)), main = lines.filter(l => !/^E:/i.test(l));
@@ -686,7 +754,8 @@ $('#slPost').addEventListener('click', async () => {
 const setupAdmin = async () => {
   if (new URLSearchParams(location.search).has('admin') && !adminToken()) {
     openModal('Admin sign-in', ''); $('#mBody').innerHTML = '<label class="l" for="admTok">Admin token</label><input type="text" id="admTok" autocomplete="off">';
-    $('#mClose').textContent = 'Save'; adminSave = () => { store.set('jamradar-admin', $('#admTok').value.trim()); $('#mClose').textContent = 'Close'; adminSave = null; $('#modal').classList.remove('on'); setupAdmin(); };
+    $('#mClose').textContent = 'Save'; adminSave = () => { store.set('jamradar-admin', $('#admTok').value.trim()); $('#mClose').textContent = 'Close'; adminSave = null; closeModal(); setupAdmin(); };
+    $('#admTok').focus();
     return;
   }
   if (!adminToken()) return;
@@ -696,18 +765,25 @@ const setupAdmin = async () => {
 /* ---------- shared clicks ---------- */
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-going]'), f = e.target.closest('[data-follow]'), s = e.target.closest('[data-sel]'), bb = e.target.closest('[data-best]'), tip = e.target.closest('[data-tip]'), li = e.target.closest('.show');
-  if (g) { const id = g.dataset.going; me.going = me.going.includes(id) ? me.going.filter(x => x !== id) : me.going.concat([id]); saveMe(); renderShows(); renderBet(upcoming().find(x => x.id === (selId || id))); return; }
-  if (f) { const id = f.dataset.follow, on = !me.follows.includes(id); me.follows = on ? me.follows.concat([id]) : me.follows.filter(x => x !== id); saveMe(); renderShows(); renderScene(); renderTours(); toast(on ? 'Added to your tour tracker' : 'Unfollowed'); return; }
-  if (s) { location.hash = 'radar'; selectShow(s.dataset.sel, false); $('#radarFig').scrollIntoView({behavior: 'smooth'}); return; }
+  if (g) { const id = g.dataset.going; me.going = me.going.includes(id) ? me.going.filter(x => x !== id) : me.going.concat([id]); saveMe(); keepFocus(() => { renderShows(); renderBet(upcoming().find(x => x.id === (selId || id))); }); return; }
+  if (f) { const id = f.dataset.follow, on = !me.follows.includes(id); me.follows = on ? me.follows.concat([id]) : me.follows.filter(x => x !== id); saveMe(); keepFocus(() => { renderShows(); renderScene(); renderTours(); }); toast(on ? 'Added to your tour tracker' : 'Unfollowed'); return; }
+  if (s) { location.hash = 'radar'; selectShow(s.dataset.sel, false); $('#betTitle')?.focus({preventScroll: true}); $('#radarFig').scrollIntoView({behavior: glide()}); return; }
   if (bb) { const b = bestBet(upcoming()); if (b) selectShow(b.id); return; }
   if (tip) { if (TIP_URL) window.open(TIP_URL, '_blank', 'noopener'); else openModal('Tip jar', `Thanks for the $${tip.dataset.tip}! The tip jar is coming soon.`); return; }
-  if (li && !e.target.closest('a,button') && li.closest('#showList')) { selectShow(li.dataset.id, false); $('#radarFig').scrollIntoView({behavior: 'smooth', block: 'center'}); }
+  if (li && !e.target.closest('a,button') && li.closest('#showList')) { selectShow(li.dataset.id, false); $('#radarFig').scrollIntoView({behavior: glide(), block: 'center'}); }
 });
-$('#filters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; renderFilters(); renderShows(); } });
-const openModal = (t, b) => { $('#mTitle').textContent = t; $('#mBody').textContent = b; $('#modal').classList.add('on'); $('#mClose').focus(); };
-$('#mClose').addEventListener('click', () => { if (adminSave) adminSave(); else $('#modal').classList.remove('on'); });
-$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') $('#modal').classList.remove('on'); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#modal').classList.remove('on'); });
+$('#filters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; keepFocus(() => { renderFilters(); renderShows(); }); const n = $('#showList').querySelectorAll('.show').length; say(`${n} ${n === 1 ? 'show' : 'shows'} listed`); } });
+// While a dialog is open the page behind it is inert, so focus can't wander out. Closing it puts focus back.
+let modalFrom = null;
+const behind = () => document.querySelectorAll('.skip, header, main, footer');
+const openModal = (t, b) => { $('#mTitle').textContent = t; $('#mBody').textContent = b; $('#modal').classList.add('on'); modalFrom = document.activeElement; behind().forEach(x => { x.inert = true; }); $('#mClose').focus(); };
+const closeModal = () => {
+  if (!$('#modal').classList.contains('on')) return;
+  $('#modal').classList.remove('on'); behind().forEach(x => { x.inert = false; }); if (modalFrom?.isConnected) modalFrom.focus();
+};
+$('#mClose').addEventListener('click', () => { if (adminSave) adminSave(); else closeModal(); });
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
 /* ---------- routing ---------- */
 const VIEWS = ['radar', 'tours', 'names', 'trivia', 'setlist'];
@@ -716,24 +792,43 @@ const route = () => {
   VIEWS.forEach(x => $('#v-' + x).classList.toggle('on', x === v));
   document.querySelectorAll('#nav a').forEach(a => { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (v === 'radar') requestAnimationFrame(drawRadar);
+  setTitle(v);
 };
-addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
+const VIEW_NAMES = {radar: 'Show radar', tours: 'Tour tracker', names: 'Band name lab', trivia: 'Daily trivia', setlist: 'Setlist predictor'};
+const setTitle = v => { document.title = `${VIEW_NAMES[v]} · Jam Radar${C ? ' · ' + C.name : ''}`; };
+const viewNow = () => VIEWS.find(v => $('#v-' + v).classList.contains('on'));
+addEventListener('hashchange', () => { route(); scrollTo(0, 0); const h = $('#v-' + viewNow() + ' h1'); h.tabIndex = -1; h.focus({preventScroll: true}); });
+$('.skip').addEventListener('click', e => { e.preventDefault(); $('#main').focus(); });
 
+// Picking a city with the mouse or a finger opens it right away. Arrow keys change the menu one city at a time,
+// so keyboard users get a Go button instead of being sent off on the first press.
+let cityKeys = false;
+$('#citySel').addEventListener('pointerdown', () => { cityKeys = false; });
+$('#citySel').addEventListener('keydown', e => { cityKeys = e.key !== 'Enter'; if (e.key === 'Enter' && !$('#cityGo').hidden) { e.preventDefault(); goCity(); } });
 $('#citySel').addEventListener('change', e => {
-  const k = e.target.value;
+  if (!cityKeys) { goCity(); return; }
+  $('#cityGo').hidden = e.target.value === cityKey;
+  if (!$('#cityGo').hidden) say('Press Enter or the Go button to open this city.');
+});
+$('#cityGo').addEventListener('click', () => { $('#citySel').focus(); goCity(); });
+const goCity = () => {
+  const sel = $('#citySel'), k = sel.value;
+  $('#cityGo').hidden = true;
+  if (k === cityKey) return;
   if (!CITIES[k]?.live) {
     openModal('Coming soon', `${CITIES[k].name} is next on our list. We counted your vote, so the more people ask, the sooner it launches.`);
     api('cityvote', {method: 'POST', body: {city: k}}).catch(() => {});
-    e.target.value = cityKey; return;
+    sel.value = cityKey; return;
   }
   store.set('jamradar-city', k); location.href = '/' + k + location.hash;
-});
+};
 
-const renderAll = () => {
+const renderAll = () => keepFocus(paintAll);
+const paintAll = () => {
   $('#radarTitle').textContent = `What's jamming in ${C.name}`;
   $('#sceneTitle').textContent = `The ${C.name} scene`;
   $('#toursLede').textContent = `Follow bands and see every ${C.name} date in one feed, plus where they're playing nearby.`;
-  document.title = `Jam Radar · ${C.name}`;
+  setTitle(viewNow());
   const b = bestBet(upcoming()); if (!selId || !upcoming().some(s => s.id === selId)) selId = b?.id;
   renderBet(upcoming().find(s => s.id === selId)); drawRadar(); renderFilters(); renderShows(); renderScene(); renderTours(); renderLB(); renderTrivia(); renderSetlist();
   $('#dataNote').innerHTML = 'Show data from venue calendars and listings' + (C.autoCount ? ', plus listings from the Ticketmaster Discovery API' : '') + '. Always confirm with the venue before you go.';
@@ -755,7 +850,7 @@ route();
       C.shows = C.shows.concat(add); C.autoCount = add.length;
     }
   } catch (e) {
-    $('#v-radar').insertAdjacentHTML('afterbegin', '<p class="panel">Couldn\'t load the show list. Refresh to try again.</p>'); return;
+    $('#v-radar').insertAdjacentHTML('afterbegin', '<p class="panel" role="alert">Couldn\'t load the show list. Refresh to try again.</p>'); return;
   }
   renderAll();
   loadBoard();
