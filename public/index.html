@@ -579,9 +579,10 @@ const showRow = (s, extra = '', h = 'h3') => {
       ${s.note ? `<div class="small mute" style="margin-top:4px">${esc(s.note)}</div>` : ''}</div>
     <div class="act"><a href="${safeUrl(boxUrl(s))}" rel="noopener sponsored" target="_blank" data-aff="tickets">Tickets<span class="vh"> for ${esc(s.a)}${NEWTAB}</span></a><a class="resale" href="${safeUrl(resaleUrl(s))}" rel="noopener sponsored" target="_blank" data-aff="resale" title="Resale tickets can cost more than face value">Resale<span class="vh"> for ${esc(s.a)}${NEWTAB}</span></a><button data-going="${esc(s.id)}" aria-pressed="${g}">${g ? 'Going<span aria-hidden="true"> ✓</span>' : 'Going<span aria-hidden="true">?</span>'}<span class="vh"> to ${esc(s.a)}</span></button><button data-follow="${esc(s.id)}" aria-pressed="${f}">${f ? 'Following' : 'Follow'}<span class="vh"> ${esc(s.a)}</span></button></div>${extra}</li>`;
 };
-// The list opens with this month and next month. The button under it shows or hides everything later.
+// The list opens with the current month. The button under it adds the next month, then everything after that, then folds back up.
+// Months with no shows are skipped, so the list moves forward by itself as the calendar turns.
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-let allMonths = false;
+let step = 0; // 0 = first month, 1 = first two months, 2 = everything
 const monthNo = d => d.getFullYear() * 12 + d.getMonth();
 const monthGroup = g => `<h3 class="month" tabindex="-1">${MONTHS[g.m % 12]} ${Math.floor(g.m / 12)}</h3><ul class="shows" role="list">${g.shows.map(s => showRow(s, '', 'h4')).join('')}</ul>`;
 const renderShows = () => {
@@ -591,23 +592,25 @@ const renderShows = () => {
   else if (filter !== 'all') list = list.filter(s => s.tags.includes(filter));
   const groups = [];
   list.forEach(s => { const m = monthNo(s.next); if (groups.at(-1)?.m !== m) groups.push({m, shows: []}); groups.at(-1).shows.push(s); });
-  // "I'm going" is the visitor's own short list, so it is never cut. If both months are empty, open with the first month that has a show.
-  const last = Math.max(monthNo(today()) + 1, groups[0]?.m ?? 0);
-  const later = filter === 'going' ? [] : groups.filter(g => g.m > last);
-  const shown = allMonths ? groups : groups.filter(g => !later.includes(g));
-  const n = later.reduce((sum, g) => sum + g.shows.length, 0), from = later[0]?.m % 12, to = later.at(-1)?.m % 12;
-  $('#moreShows').hidden = !n;
-  $('#moreShows').textContent = allMonths ? 'Show fewer' : `Show ${n} more ${n === 1 ? 'show' : 'shows'} (${MON[from]}${later.length > 1 ? ` to ${MON[to]}` : ''})`;
+  // "Next 7 days" and "I'm going" are short lists already, so they are never cut.
+  const fold = !['week', 'going'].includes(filter);
+  const shown = fold && step < 2 ? groups.slice(0, step + 1) : groups, later = groups.slice(shown.length);
+  // What the next press adds: one month the first time, everything left the second time.
+  const add = step === 0 ? later.slice(0, 1) : later, n = add.reduce((sum, g) => sum + g.shows.length, 0);
+  const span = add.length > 1 ? `${MON[add[0].m % 12]} to ${MON[add.at(-1).m % 12]}` : add.length ? MONTHS[add[0].m % 12] : '';
+  $('#moreShows').hidden = !fold || groups.length < 2;
+  $('#moreShows').textContent = later.length ? `Show more: ${span} (${n} ${n === 1 ? 'show' : 'shows'})` : 'Show fewer';
   $('#showList').innerHTML = list.length ? shown.map(monthGroup).join('') : `<p class="mute" style="margin:0;padding:16px 0;border-top:1px solid var(--line)">${filter === 'going' ? 'Tap "Going?" on a show and it lands here.' : 'Nothing matches that filter right now.'}</p>`;
   const ck = C.checked ? pd(C.checked) : null;
   $('#showCount').textContent = `${upcoming().length} shows on the radar${ck ? ` · updated ${MON[ck.getMonth()]} ${ck.getDate()}` : ''}`;
 };
 $('#moreShows').addEventListener('click', () => {
   const before = $('#showList').querySelectorAll('.month').length;
-  allMonths = !allMonths; renderShows();
+  const fewer = $('#moreShows').textContent === 'Show fewer';
+  step = fewer ? 0 : step + 1; renderShows();
   // Opening moves focus to the first new month, so keyboard and screen reader users carry on from there.
-  if (allMonths) $('#showList').querySelectorAll('.month')[before]?.focus({preventScroll: true});
-  else $('#moreShows').scrollIntoView({block: 'center'});
+  if (fewer) $('#moreShows').scrollIntoView({block: 'center'});
+  else $('#showList').querySelectorAll('.month')[before]?.focus({preventScroll: true});
 });
 const renderScene = () => {
   const f = C.featured;
@@ -790,7 +793,7 @@ document.addEventListener('click', e => {
   if (tip) { if (TIP_URL) window.open(TIP_URL, '_blank', 'noopener'); else openModal('Tip jar', `Thanks for the $${tip.dataset.tip}! The tip jar is coming soon.`); return; }
   if (li && !e.target.closest('a,button') && li.closest('#showList')) { selectShow(li.dataset.id, false); $('#radarFig').scrollIntoView({behavior: glide(), block: 'center'}); }
 });
-$('#filters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; keepFocus(() => { renderFilters(); renderShows(); }); const n = $('#showList').querySelectorAll('.show').length; say(`${n} ${n === 1 ? 'show' : 'shows'} listed${$('#moreShows').hidden || allMonths ? '' : `. ${$('#moreShows').textContent} with the button after the list`}`); } });
+$('#filters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; keepFocus(() => { renderFilters(); renderShows(); }); const n = $('#showList').querySelectorAll('.show').length; say(`${n} ${n === 1 ? 'show' : 'shows'} listed${$('#moreShows').hidden || $('#moreShows').textContent === 'Show fewer' ? '' : `. ${$('#moreShows').textContent} with the button after the list`}`); } });
 // While a dialog is open the page behind it is inert, so focus can't wander out. Closing it puts focus back.
 let modalFrom = null;
 const behind = () => document.querySelectorAll('.skip, header, main, footer');
