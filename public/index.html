@@ -95,11 +95,14 @@ body:not(.ads-on) .ad{display:none}
 .shows{list-style:none;padding:0;margin:0}
 .show{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
 .show.sel{background:linear-gradient(90deg,rgba(255,201,77,.08),transparent)}
+.month{color:var(--sun);padding:22px 0 12px}
+.month:focus{outline:none}
+.more{width:100%;margin-top:8px}
 .date{text-align:center;line-height:1}
 .date .m{font-size:13px;color:var(--tan);font-weight:700;text-transform:uppercase}
 .date .d{font-family:Shrikhand,Georgia,serif;font-size:34px}
 .date .w{font-size:13px;color:var(--mute)}
-.show h3{font-family:"DM Sans",sans-serif;font-weight:700;font-size:19px;letter-spacing:0}
+.show h3,.show h4{margin:0;line-height:1.05;font-family:"DM Sans",sans-serif;font-weight:700;font-size:19px;letter-spacing:0}
 .show .act{display:flex;flex-direction:column;gap:6px;align-items:stretch}
 .show .act a,.show .act button{font-size:14px;text-align:center;text-decoration:none;padding:8px 12px;min-height:40px;border-radius:10px;white-space:nowrap}
 .show .act a{background:var(--sun);color:#2a1638;font-weight:700}
@@ -211,7 +214,8 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding-block:28px
       <span class="small mute" id="showCount"></span>
     </div>
     <div class="filters" id="filters" role="group" aria-label="Filter shows"></div>
-    <ul class="shows" id="showList" role="list"></ul>
+    <div id="showList"></div>
+    <button class="btn alt more" id="moreShows" type="button" hidden></button>
     <p class="small mute" style="margin:8px 0 0">"Tickets" goes to the venue's box office. "Resale" is for sold-out shows and can cost more than face value. Some ticket links earn Jam Radar a commission.</p>
     <div class="feat" id="feat"></div>
     <h2 style="margin-top:28px" id="sceneTitle">The St. Louis scene</h2>
@@ -505,27 +509,20 @@ const paintRadar = () => {
     const ang = i * 2.39996 + 0.6;
     const r = rr(s.days), x = cx + r * Math.cos(ang), y = cy + r * Math.sin(ang), sz = 3 + s.jam * 1.6;
     const col = KCOL[kind(s)];
-    const lx = x > cx ? x - sz - 8 : x + sz + 8, anc = x > cx ? 'end' : 'start';
-    h += `<g data-id="${esc(s.id)}" data-lx="${lx}" data-ly="${y + 5}" data-anc="${anc}" style="cursor:pointer" tabindex="0" role="button" aria-label="${esc(s.a)}, ${esc(dateLabel(s))}, ${KNAME[kind(s)]}"><circle class="halo" cx="${x}" cy="${y}" r="${sz + 9}" fill="${col}" opacity=".12"/>${blip(kind(s), x, y, sz)} class="dot" fill="${col}" stroke="none" stroke-width="2"/></g>`;
+    h += `<g data-id="${esc(s.id)}" style="cursor:pointer" tabindex="0" role="button" aria-label="${esc(s.a)}, ${esc(dateLabel(s))}, ${KNAME[kind(s)]}"><circle class="halo" cx="${x}" cy="${y}" r="${sz + 9}" fill="${col}" opacity=".12"/>${blip(kind(s), x, y, sz)} class="dot" fill="${col}" stroke="none" stroke-width="2"/></g>`;
   });
-  h += `<text id="radarLbl" fill="#fbf2e4" font-size="14" font-weight="700" pointer-events="none" style="paint-order:stroke;stroke:#1d1029;stroke-width:5px"></text>`;
   svg.innerHTML = h;
   markRadarSel();
 };
 // Highlights the selected blip without redrawing the radar, so nothing moves and the sweep keeps turning.
+// Band names stay off the radar itself: the panel beside it shows the name, and each blip has an aria-label.
 const markRadarSel = () => {
-  const lbl = svg.querySelector('#radarLbl'); if (!lbl) return;
-  let sel = null;
   svg.querySelectorAll('g[data-id]').forEach(g => {
-    const on = g.dataset.id === selId; if (on) sel = g;
+    const on = g.dataset.id === selId;
     g.setAttribute('aria-pressed', on);
     g.querySelector('.halo').setAttribute('opacity', on ? .35 : .12);
     g.querySelector('.dot').setAttribute('stroke', on ? '#fff' : 'none');
   });
-  const s = sel && upcoming().find(x => x.id === selId);
-  if (!s) { lbl.textContent = ''; return; }
-  lbl.setAttribute('x', sel.dataset.lx); lbl.setAttribute('y', sel.dataset.ly); lbl.setAttribute('text-anchor', sel.dataset.anc);
-  lbl.textContent = s.a.length > 22 ? s.a.slice(0, 21) + '…' : s.a;
 };
 const setStill = on => { $('#radarFig').classList.toggle('paused', on); $('#still .ic').textContent = on ? '▶' : '❚❚'; $('#still .t').textContent = on ? 'Resume motion' : 'Pause motion'; };
 setStill(store.get('jamradar-still', false));
@@ -572,25 +569,46 @@ const selectShow = (id, scroll) => {
 let filter = 'all';
 const FILTERS = [['all', 'All shows'], ['week', 'Next 7 days'], ['local', 'Local bands'], ['touring', 'Touring acts'], ['jamgrass', 'Jamgrass'], ['funk', 'Funk'], ['going', "I'm going"]];
 const renderFilters = () => { const up = upcoming(); $('#filters').innerHTML = FILTERS.filter(([k]) => ['all', 'week', 'going'].includes(k) || filter === k || up.some(s => s.tags.includes(k))).map(([k, l]) => `<button data-f="${k}" aria-pressed="${filter === k}">${l}</button>`).join(''); };
-const showRow = (s, extra = '') => {
+const showRow = (s, extra = '', h = 'h3') => {
   const v = venue(s), g = me.going.includes(s.id), f = me.follows.includes(s.id);
   return `<li class="show ${s.id === selId ? 'sel' : ''}" data-id="${esc(s.id)}">
     <div class="date"><div class="m">${MON[s.next.getMonth()]}</div><div class="d">${s.tba ? '?' : s.next.getDate()}</div><div class="w">${s.tba ? 'TBA' : WK[s.next.getDay()]}</div></div>
-    <div><h3>${esc(s.a)}${s.sup ? ` <span class="mute" style="font-weight:400;font-size:16px">+ ${esc(s.sup)}</span>` : ''}</h3>
+    <div><${h}>${esc(s.a)}${s.sup ? ` <span class="mute" style="font-weight:400;font-size:16px">+ ${esc(s.sup)}</span>` : ''}</${h}>
       <div class="small"><b>${esc(v.n)}</b> <span class="mute">· ${esc(v.area)}${s.t ? ' · ' + esc(s.t) : ''}${s.d.length > 1 ? ' · ' + esc(dateLabel(s)) : ''}${s.tba ? ' · ' + esc(s.tba) : ''}</span></div>
       <div style="margin-top:4px">${meter(s.jam)} ${tagChips(s)}</div>
       ${s.note ? `<div class="small mute" style="margin-top:4px">${esc(s.note)}</div>` : ''}</div>
     <div class="act"><a href="${safeUrl(boxUrl(s))}" rel="noopener sponsored" target="_blank" data-aff="tickets">Tickets<span class="vh"> for ${esc(s.a)}${NEWTAB}</span></a><a class="resale" href="${safeUrl(resaleUrl(s))}" rel="noopener sponsored" target="_blank" data-aff="resale" title="Resale tickets can cost more than face value">Resale<span class="vh"> for ${esc(s.a)}${NEWTAB}</span></a><button data-going="${esc(s.id)}" aria-pressed="${g}">${g ? 'Going<span aria-hidden="true"> ✓</span>' : 'Going<span aria-hidden="true">?</span>'}<span class="vh"> to ${esc(s.a)}</span></button><button data-follow="${esc(s.id)}" aria-pressed="${f}">${f ? 'Following' : 'Follow'}<span class="vh"> ${esc(s.a)}</span></button></div>${extra}</li>`;
 };
+// The list opens with this month and next month. The button under it shows or hides everything later.
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+let allMonths = false;
+const monthNo = d => d.getFullYear() * 12 + d.getMonth();
+const monthGroup = g => `<h3 class="month" tabindex="-1">${MONTHS[g.m % 12]} ${Math.floor(g.m / 12)}</h3><ul class="shows" role="list">${g.shows.map(s => showRow(s, '', 'h4')).join('')}</ul>`;
 const renderShows = () => {
   let list = upcoming();
   if (filter === 'week') list = list.filter(s => s.days <= 7);
   else if (filter === 'going') list = list.filter(s => me.going.includes(s.id));
   else if (filter !== 'all') list = list.filter(s => s.tags.includes(filter));
-  $('#showList').innerHTML = list.length ? list.map(s => showRow(s)).join('') : `<li class="mute" style="padding:16px 0;border-top:1px solid var(--line)">${filter === 'going' ? 'Tap "Going?" on a show and it lands here.' : 'Nothing matches that filter right now.'}</li>`;
+  const groups = [];
+  list.forEach(s => { const m = monthNo(s.next); if (groups.at(-1)?.m !== m) groups.push({m, shows: []}); groups.at(-1).shows.push(s); });
+  // "I'm going" is the visitor's own short list, so it is never cut. If both months are empty, open with the first month that has a show.
+  const last = Math.max(monthNo(today()) + 1, groups[0]?.m ?? 0);
+  const later = filter === 'going' ? [] : groups.filter(g => g.m > last);
+  const shown = allMonths ? groups : groups.filter(g => !later.includes(g));
+  const n = later.reduce((sum, g) => sum + g.shows.length, 0), from = later[0]?.m % 12, to = later.at(-1)?.m % 12;
+  $('#moreShows').hidden = !n;
+  $('#moreShows').textContent = allMonths ? 'Show fewer' : `Show ${n} more ${n === 1 ? 'show' : 'shows'} (${MON[from]}${later.length > 1 ? ` to ${MON[to]}` : ''})`;
+  $('#showList').innerHTML = list.length ? shown.map(monthGroup).join('') : `<p class="mute" style="margin:0;padding:16px 0;border-top:1px solid var(--line)">${filter === 'going' ? 'Tap "Going?" on a show and it lands here.' : 'Nothing matches that filter right now.'}</p>`;
   const ck = C.checked ? pd(C.checked) : null;
   $('#showCount').textContent = `${upcoming().length} shows on the radar${ck ? ` · updated ${MON[ck.getMonth()]} ${ck.getDate()}` : ''}`;
 };
+$('#moreShows').addEventListener('click', () => {
+  const before = $('#showList').querySelectorAll('.month').length;
+  allMonths = !allMonths; renderShows();
+  // Opening moves focus to the first new month, so keyboard and screen reader users carry on from there.
+  if (allMonths) $('#showList').querySelectorAll('.month')[before]?.focus({preventScroll: true});
+  else $('#moreShows').scrollIntoView({block: 'center'});
+});
 const renderScene = () => {
   const f = C.featured;
   $('#feat').innerHTML = f ? `<span class="badge">Featured band</span><div><h3>${esc(f.a)}</h3><div class="small mute">${esc(f.line)}</div></div><button class="btn" data-sel="${esc(f.k)}">See the show<span class="vh"> by ${esc(f.a)}</span></button>` : '';
@@ -772,7 +790,7 @@ document.addEventListener('click', e => {
   if (tip) { if (TIP_URL) window.open(TIP_URL, '_blank', 'noopener'); else openModal('Tip jar', `Thanks for the $${tip.dataset.tip}! The tip jar is coming soon.`); return; }
   if (li && !e.target.closest('a,button') && li.closest('#showList')) { selectShow(li.dataset.id, false); $('#radarFig').scrollIntoView({behavior: glide(), block: 'center'}); }
 });
-$('#filters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; keepFocus(() => { renderFilters(); renderShows(); }); const n = $('#showList').querySelectorAll('.show').length; say(`${n} ${n === 1 ? 'show' : 'shows'} listed`); } });
+$('#filters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; keepFocus(() => { renderFilters(); renderShows(); }); const n = $('#showList').querySelectorAll('.show').length; say(`${n} ${n === 1 ? 'show' : 'shows'} listed${$('#moreShows').hidden || allMonths ? '' : `. ${$('#moreShows').textContent} with the button after the list`}`); } });
 // While a dialog is open the page behind it is inert, so focus can't wander out. Closing it puts focus back.
 let modalFrom = null;
 const behind = () => document.querySelectorAll('.skip, header, main, footer');
