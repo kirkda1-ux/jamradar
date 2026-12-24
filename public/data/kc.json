@@ -79,7 +79,24 @@
    ],
    "jam": 3,
    "note": "Jaw-dropping jazz guitar with a lot of room to roam, in the gorgeous old Folly Theater.",
-   "src": "https://www.songkick.com/venues/632076-folly-theater"
+   "src": "https://www.axs.com/venues/125093",
+   "t": "7:30 PM"
+  },
+  {
+   "id": "bumpin-uglies",
+   "d": [
+    "2027-02-06"
+   ],
+   "a": "Bumpin Uglies",
+   "sup": "Jakob Nowell, THE CASTLE",
+   "v": "knuckleheads",
+   "tags": [
+    "touring",
+    "reggae"
+   ],
+   "jam": 2,
+   "note": "Maryland reggae-rock with Sublime's Jakob Nowell on the bill.",
+   "src": "https://songkick.com/venues/58273-knuckleheads/calendar"
   },
   {
    "id": "trombone-shorty",
@@ -94,7 +111,23 @@
    ],
    "jam": 3,
    "note": "The Shorty Gras tour brings New Orleans funk to the Uptown, with DJ Logic opening. A Mardi Gras party on Fat Tuesday itself.",
-   "src": "https://www.jambase.com/venue/uptown-theater"
+   "src": "https://www.ticketmaster.com/uptown-theater-tickets-kansas-city/venue/49686",
+   "t": "8 PM"
+  },
+  {
+   "id": "tophouse",
+   "d": [
+    "2027-02-18"
+   ],
+   "a": "Tophouse",
+   "v": "knuckleheads",
+   "tags": [
+    "touring",
+    "bluegrass"
+   ],
+   "jam": 3,
+   "note": "Montana-born string band with big harmonies, playing St. Louis on Feb 7 too.",
+   "src": "https://songkick.com/venues/58273-knuckleheads/calendar"
   },
   {
    "id": "grace-potter",
@@ -130,18 +163,20 @@
    "src": "https://shakedownstrings.com/"
   },
   {
-   "id": "southbound",
+   "id": "lespecial",
    "d": [
-    "2027-03-06"
+    "2027-03-02"
    ],
-   "a": "Southbound with Shakedown Strings",
+   "a": "lespecial",
    "v": "knuckleheads",
    "tags": [
-    "touring"
+    "touring",
+    "jam",
+    "psychedelic"
    ],
-   "jam": 3,
-   "note": "Southbound headlines Knuckleheads with KC's Shakedown Strings opening.",
-   "src": "https://shakedownstrings.com/"
+   "jam": 5,
+   "note": "Heavy, weird, prog-funk power trio. One of the most adventurous bands on the jam circuit.",
+   "src": "https://songkick.com/venues/58273-knuckleheads/calendar"
   },
   {
    "id": "amerifloyd",
@@ -157,7 +192,101 @@
    ],
    "jam": 3,
    "note": "A full-production Pink Floyd tribute under the Uptown's starry ceiling.",
-   "src": "https://www.jambase.com/venue/uptown-theater"
+   "src": "https://www.ticketmaster.com/uptown-theater-tickets-kansas-city/venue/49686",
+   "t": "7 PM"
+  },
+  {
+   "id": "southbound",
+   "d": [
+    "2027-03-06"
+   ],
+   "a": "Southbound with Shakedown Strings",
+   "v": "knuckleheads",
+   "tags": [
+    "touring"
+   ],
+   "jam": 3,
+   "note": "Southbound headlines Knuckleheads with KC's Shakedown Strings opening.",
+   "src": "https://shakedownstrings.com/"
+  },
+  {
+   "id": "ymsb",
+   "d": [
+    "2027-03-11"
+   ],
+   "a": "Yonder Mountain String Band",
+   "sup": "MoonShroom",
+   "v": "knuckleheads",
+   "tags": [
+    "touring",
+    "bluegrass",
+    "jam"
+   ],
+   "jam": 5,
+   "note": "Jamgrass pioneers in the East Bottoms, the night before their St. Louis show.",
+   "src": "https://tickets.knuckleheadskc.com/orderticketsarea.asp?a=1&p=2414",
+   "tix": "https://tickets.knuckleheadskc.com/orderticketsarea.asp?a=1&p=2414"
+  },
+  {
+   "id": "rateliff",
+   "d": [
+    "2027-03-30"
+   ],
+   "a": "Nathaniel Rateliff",
+   "v": "uptown",
+   "t": "8 PM",
+   "tags": [
+    "touring",
+    "rock"
+   ],
+   "jam": 2,
+   "note": "Endless Horizon Tour. Soulful roots rock and a jam-fest favorite.",
+   "src": "https://www.ticketmaster.com/uptown-theater-tickets-kansas-city/venue/49686"
+  },
+  {
+   "id": "steel-wheels",
+   "d": [
+    "2027-04-04"
+   ],
+   "a": "The Steel Wheels",
+   "v": "knuckleheads",
+   "tags": [
+    "touring",
+    "bluegrass"
+   ],
+   "jam": 3,
+   "note": "Virginia string band with a festival-sized sound.",
+   "src": "https://songkick.com/venues/58273-knuckleheads/calendar"
+  },
+  {
+   "id": "brothers-comatose",
+   "d": [
+    "2027-04-14"
+   ],
+   "a": "The Brothers Comatose",
+   "v": "knuckleheads",
+   "tags": [
+    "touring",
+    "bluegrass"
+   ],
+   "jam": 3,
+   "note": "Rowdy California string band that turns every show into a hoedown.",
+   "src": "https://songkick.com/venues/58273-knuckleheads/calendar"
+  },
+  {
+   "id": "steel-pulse",
+   "d": [
+    "2027-04-20"
+   ],
+   "a": "Steel Pulse",
+   "v": "knuckleheads",
+   "tags": [
+    "touring",
+    "reggae"
+   ],
+   "jam": 2,
+   "note": "Grammy-winning UK roots reggae legends, on 4/20 no less.",
+   "src": "https://songkick.com/venues/58273-knuckleheads/calendar"
   }
  ],
  "scene": [
@@ -184,25 +313,20 @@
    "a": "KC Bones",
    "note": "No Kansas City date listed right now. Next show: Apr 10, Wave, Wichita.",
    "src": "https://nightout.com/performer/kc-bones-grateful-dead-tribute"
-  },
-  {
-   "a": "Yonder Mountain String Band",
-   "note": "No Kansas City date on their winter 2027 tour yet. Closest: Jan 15 and 16 at Cervantes', Denver.",
-   "src": "https://liveforlivemusic.com/news/yonder-mountain-string-band-2027-winter-tour/"
   }
  ],
  "nearby": {
   "shakedown-strings": [
-   "Jan 1 · Wichita Brewing Co., Wichita",
-   "Mar 5 · Wooly's, Des Moines"
+   "Jan 1 \u00b7 Wichita Brewing Co., Wichita",
+   "Mar 5 \u00b7 Wooly's, Des Moines"
   ],
   "trombone-shorty": [
-   "Feb 15 · Hoyt Sherman Place, Des Moines"
+   "Feb 15 \u00b7 Hoyt Sherman Place, Des Moines"
   ]
  },
  "setlists": {
   "shakedown-strings": {
-   "label": "Shakedown Strings · Dec 26 · Knuckleheads",
+   "label": "Shakedown Strings \u00b7 Dec 26 \u00b7 Knuckleheads",
    "note": "Grateful Dead songs arranged for strings. Our song pool is a fan guess, not the band's list.",
    "pool": [
     "Bertha",
@@ -212,8 +336,8 @@
     "Fire on the Mountain",
     "Friend of the Devil",
     "Eyes of the World",
-    "Uncle John’s Band",
-    "Franklin’s Tower",
+    "Uncle John\u2019s Band",
+    "Franklin\u2019s Tower",
     "Jack Straw",
     "Deal",
     "Tennessee Jed",
@@ -248,7 +372,7 @@
    }
   },
   "lotus": {
-   "label": "Lotus · Jan 21 · The Bottleneck",
+   "label": "Lotus \u00b7 Jan 21 \u00b7 The Bottleneck",
    "note": "Instrumental jamtronica. Pool is a fan guess from their catalog.",
    "pool": [
     "Spiritualize",
@@ -351,5 +475,5 @@
    "Jam session at 18th & Vine"
   ]
  },
- "checked": "2026-12-20"
+ "checked": "2026-12-24"
 }
