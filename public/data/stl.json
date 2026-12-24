@@ -61,9 +61,6 @@
   {
    "id": "elmonstero",
    "d": [
-    "2026-12-21",
-    "2026-12-22",
-    "2026-12-23",
     "2026-12-26"
    ],
    "a": "El Monstero",
@@ -75,41 +72,24 @@
     "psychedelic"
    ],
    "jam": 4,
-   "note": "St. Louis' holiday Pink Floyd spectacle. The last four nights of the Pageant run.",
+   "note": "St. Louis' holiday Pink Floyd spectacle. The final night of the Pageant run.",
    "src": "https://www.livenation.com/venue/KovZpZA6AJ7A/the-pageant-events"
   },
   {
-   "id": "funkybutt",
+   "id": "jakesleg",
    "d": [
-    "2026-12-23"
+    "2026-12-26"
    ],
-   "a": "Funky Butt Brass Band",
-   "v": "delmar",
+   "a": "Jake's Leg",
+   "v": "orh",
    "t": "8 PM",
    "tags": [
     "local",
-    "funk"
+    "dead"
    ],
-   "jam": 3,
-   "note": "St. Louis' own second-line party band throws its holiday bash two nights before Christmas.",
-   "src": "https://www.ticketmaster.com/delmar-hall-tickets-saint-louis/venue/50631"
-  },
-  {
-   "id": "voodoo-mtb",
-   "d": [
-    "2026-12-23"
-   ],
-   "a": "Voodoo Marshall Tucker Band",
-   "v": "atomic",
-   "tags": [
-    "local",
-    "tribute"
-   ],
-   "jam": 3,
-   "note": "St. Louis players take on the Marshall Tucker Band songbook.",
-   "src": "https://www.livenation.com/venue/rZ7HnEZ17_O4S/atomic-garage-events",
-   "t": "8 PM",
-   "tix": "https://www.ticketweb.com/event/voodoo-marshall-tucker-band-atomic-garage-tickets/14307094"
+   "jam": 4,
+   "note": "St. Louis' Dead-spirited lifers, playing since 1976, with their holiday show back on the Old Rock House calendar.",
+   "src": "https://americanarenas.com/venue/old-rock-house/"
   },
   {
    "id": "voodoo-dead",
@@ -314,6 +294,22 @@
    "jam": 4,
    "note": "Springfield, MO jamgrass crew best known for their bluegrass take on The Who's Tommy. Worth the drive to Columbia.",
    "src": "https://www.ticketmaster.com/rose-music-hall-tickets-columbia/venue/50714"
+  },
+  {
+   "id": "voodoo-mtb",
+   "d": [
+    "2027-02-03"
+   ],
+   "a": "Voodoo Marshall Tucker Band",
+   "v": "atomic",
+   "t": "8 PM",
+   "tags": [
+    "local",
+    "tribute"
+   ],
+   "jam": 3,
+   "note": "St. Louis players take on the Marshall Tucker Band songbook. Now on Feb 3.",
+   "src": "https://www.livenation.com/venue/rZ7HnEZ17_O4S/atomic-garage-events"
   },
   {
    "id": "potter",
@@ -608,7 +604,7 @@
  "scene": [
   {
    "a": "Jake's Leg",
-   "k": null,
+   "k": "jakesleg",
    "s": "Grateful Dead spirit, rock, jazz and blues",
    "b": "Playing since 1976 with an ever-shifting setlist and a crowd that sings along. Marked their 50th year with a Pageant show in March 2026."
   },
@@ -664,11 +660,6 @@
    "a": "Aaron Kamm and the One Drops",
    "note": "No St. Louis date announced right now. Follow along for their next hometown show.",
    "src": "https://www.bandsintown.com/a/1100233-aaron-kamm-and-the-one-drops"
-  },
-  {
-   "a": "Jake's Leg",
-   "note": "No upcoming date listed right now. The holiday show at Old Rock House is no longer on the calendar.",
-   "src": "https://concerts50.com/artists/jake-s-leg-tour-dates"
   }
  ],
  "nearby": {
@@ -816,5 +807,5 @@
    }
   }
  },
- "checked": "2026-12-21"
+ "checked": "2026-12-24"
 }
