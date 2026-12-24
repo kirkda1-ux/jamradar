@@ -22,6 +22,16 @@ Starts with St. Louis at `/stl`.
 Visitors are anonymous. The browser makes a random id, keeps it in localStorage and sends it as `X-Jam-Id`.
 Votes, streaks, follows and predictions are saved against that id.
 
+## Accessibility
+
+The site aims for WCAG 2.1 AA. When you change `index.html`:
+
+- Wrap anything that redraws a list in `keepFocus()`, so keyboard users keep their place.
+- Use `say()` to announce changes a screen reader would miss. `toast()` already does this.
+- Give repeated buttons a hidden suffix with the band name: `<span class="vh"> for El Monstero</span>`.
+- Outline controls with `--edge`, not `--line`, which is too faint for anything but decoration.
+- Never use color alone to carry meaning. Add a shape, a word or a mark.
+
 ## Adding a city
 
 1. Copy `public/data/stl.json` to `public/data/kc.json` and fill in venues, shows and scene.
