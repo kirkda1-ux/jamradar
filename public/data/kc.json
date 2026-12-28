@@ -35,23 +35,6 @@
  },
  "shows": [
   {
-   "id": "shakedown-strings",
-   "d": [
-    "2026-12-26"
-   ],
-   "a": "Shakedown Strings",
-   "v": "knuckleheads",
-   "t": "8 PM",
-   "tags": [
-    "local",
-    "tribute",
-    "dead"
-   ],
-   "jam": 4,
-   "note": "KC's own string trio plays the Grateful Dead on fiddle, guitar and upright bass. A cozy post-Christmas Dead night in the East Bottoms.",
-   "src": "https://shakedownstrings.com/"
-  },
-  {
    "id": "lotus",
    "d": [
     "2027-01-21"
@@ -292,7 +275,7 @@
  "scene": [
   {
    "a": "Shakedown Strings",
-   "k": "shakedown-strings",
+   "k": "aging-gratefully",
    "s": "Grateful Dead on strings, Kansas City",
    "b": "Adam Galblum on fiddle, Clayton DeLong on guitar and Rick Willoughby on upright bass, turning Dead tunes into acoustic jams. Playing Knuckleheads, the Westsider and around the region this winter."
   },
@@ -304,9 +287,9 @@
   }
  ],
  "featured": {
-  "a": "Shakedown Strings",
-  "k": "shakedown-strings",
-  "line": "The Grateful Dead on fiddle, guitar and upright bass. Knuckleheads, Dec 26."
+  "a": "Lotus",
+  "k": "lotus",
+  "line": "Instrumental jamtronica in a small club. The Bottleneck, Lawrence, Jan 21."
  },
  "extraArtists": [
   {
@@ -475,5 +458,5 @@
    "Jam session at 18th & Vine"
   ]
  },
- "checked": "2026-12-25"
+ "checked": "2026-12-28"
 }

@@ -59,39 +59,6 @@
  },
  "shows": [
   {
-   "id": "elmonstero",
-   "d": [
-    "2026-12-26"
-   ],
-   "a": "El Monstero",
-   "v": "pageant",
-   "t": "8 PM",
-   "tags": [
-    "local",
-    "tribute",
-    "psychedelic"
-   ],
-   "jam": 4,
-   "note": "St. Louis' holiday Pink Floyd spectacle. The final night of the Pageant run.",
-   "src": "https://www.livenation.com/venue/KovZpZA6AJ7A/the-pageant-events"
-  },
-  {
-   "id": "jakesleg",
-   "d": [
-    "2026-12-26"
-   ],
-   "a": "Jake's Leg",
-   "v": "orh",
-   "t": "8 PM",
-   "tags": [
-    "local",
-    "dead"
-   ],
-   "jam": 4,
-   "note": "St. Louis' Dead-spirited lifers, playing since 1976, with their holiday show back on the Old Rock House calendar.",
-   "src": "https://americanarenas.com/venue/old-rock-house/"
-  },
-  {
    "id": "voodoo-dead",
    "d": [
     "2026-12-30",
@@ -604,7 +571,7 @@
  "scene": [
   {
    "a": "Jake's Leg",
-   "k": "jakesleg",
+   "k": null,
    "s": "Grateful Dead spirit, rock, jazz and blues",
    "b": "Playing since 1976 with an ever-shifting setlist and a crowd that sings along. Marked their 50th year with a Pageant show in March 2026."
   },
@@ -622,13 +589,13 @@
   },
   {
    "a": "Funky Butt Brass Band",
-   "k": null,
+   "k": "voodoo-20yearsgone",
    "s": "New Orleans brass, St. Louis funk",
    "b": "Horn-driven party band built for second-line grooves and sweaty dance floors."
   },
   {
    "a": "El Monstero",
-   "k": "elmonstero",
+   "k": null,
    "s": "Pink Floyd, all the way up",
    "b": "Local players staging a full-production Floyd show every December. A St. Louis holiday tradition."
   },
@@ -807,5 +774,5 @@
    }
   }
  },
- "checked": "2026-12-25"
+ "checked": "2026-12-28"
 }
