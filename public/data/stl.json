@@ -230,6 +230,22 @@
    "src": "https://www.stlmag.com/culture/music/the-big-st-louis-concert-list/"
   },
   {
+   "id": "voodoo-stevemiller",
+   "d": [
+    "2027-01-27"
+   ],
+   "a": "Voodoo Steve Miller Band",
+   "v": "atomic",
+   "t": "8 PM",
+   "tags": [
+    "local",
+    "tribute"
+   ],
+   "jam": 3,
+   "note": "The Voodoo crew takes on Steve Miller's space-cowboy blues rock. A midweek groove at Atomic.",
+   "src": "https://www.livenation.com/venue/rZ7HnEZ17_O4S/atomic-garage-events"
+  },
+  {
    "id": "voodoo-20yearsgone",
    "d": [
     "2027-01-30"
@@ -774,5 +790,5 @@
    }
   }
  },
- "checked": "2026-12-28"
+ "checked": "2026-12-30"
 }
