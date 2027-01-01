@@ -61,8 +61,6 @@
   {
    "id": "voodoo-dead",
    "d": [
-    "2026-12-30",
-    "2026-12-31",
     "2027-01-01",
     "2027-01-02"
    ],
@@ -74,27 +72,10 @@
     "dead"
    ],
    "jam": 5,
-   "note": "Four nights of Grateful Dead to ring in 2027. Buy single nights or the 4-day pass. St. Louis' biggest Deadhead party of the holidays.",
+   "note": "The last two nights of the Voodoo Grateful Dead New Year's run. Buy single nights at the door or online.",
    "src": "https://www.livenation.com/venue/rZ7HnEZ17_O4S/atomic-garage-events",
    "t": "8:30 PM nightly",
    "tix": "https://www.ticketweb.com/event/voodoo-nye-run-atomic-garage-tickets/14395664"
-  },
-  {
-   "id": "zito",
-   "d": [
-    "2026-12-31"
-   ],
-   "a": "Mike Zito",
-   "v": "orh",
-   "tags": [
-    "local",
-    "blues"
-   ],
-   "jam": 3,
-   "note": "New Year's Eve with the St. Louis-born blues-rock guitarist.",
-   "src": "https://americanarenas.com/venue/old-rock-house/",
-   "t": "9 PM",
-   "price": "from $102"
   },
   {
    "id": "glove",
@@ -631,7 +612,7 @@
  "featured": {
   "a": "Voodoo Grateful Dead NYE Run",
   "k": "voodoo-dead",
-  "line": "Four nights of the Dead at Atomic Garage, Dec 30 to Jan 2."
+  "line": "The last two nights of the Dead at Atomic Garage, Jan 1 and 2."
  },
  "extraArtists": [
   {
@@ -790,5 +771,5 @@
    }
   }
  },
- "checked": "2026-12-30"
+ "checked": "2027-01-01"
 }
